@@ -11,7 +11,10 @@ and fixes without re-reading anything. Every fix reply must name the
 covering tests it re-ran and show their results; do not dispatch the
 re-review until it does. Record Minor findings in the ledger as you go
 (`Task N: minor (deferred): <one-liner>`) and point the final whole-branch
-review at that list — a roll-up nobody reads is a silent discard.
+review at that list — a roll-up nobody reads is a silent discard. If a
+resume or re-dispatch fails on quota/capacity, apply Model Selection
+§4's step-down ruling to that one dispatch; never start a second
+implementer in parallel on the same task to dodge the pressure.
 
 **Every round ends with a scoped re-review.** Dispatch the `re-reviewer`
 (see `re-review-prompt.md`) with the findings and the fix range. It

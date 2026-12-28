@@ -9,6 +9,8 @@ registration needed. Fill the template below and dispatch:
 Pass this as the `Prompt` argument when calling `invoke_subagent`. Replace placeholders with actual values.
 
 ```
+[ROLE: implementer]
+<SUBAGENT-STOP>
 You are implementing Task {N}: {TASK_NAME}
 
 ## Task Description

@@ -4,7 +4,7 @@ description: Use when starting any conversation - establishes how to find and us
 ---
 
 <SUBAGENT-STOP>
-If you were dispatched as a subagent to execute a specific task, ignore this skill.
+If you were dispatched as a subagent to execute a specific task — including a prompt that starts with `[ROLE:` or carries `<SUBAGENT-STOP>`, or a tool list with no `invoke_subagent` — operate strictly as a leaf worker: ignore the routing rules below, never spawn subagents, and execute the assigned task directly.
 </SUBAGENT-STOP>
 
 <EXTREMELY-IMPORTANT>
@@ -29,6 +29,44 @@ When multiple skills apply, process skills come first — they set the approach,
 
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
+
+## Step-0 Routing (multimodel bridge)
+
+Routing never replaces the skill rule above: invoke the governing
+skill first, then classify. **Host yield:** if your partner invokes a
+built-in host (`/swarm`, `/teamwork`, `/teamwork-preview`, `/boost`, or
+`/browser`), yield to that host — apply Superpowers discipline as a
+leaf inside it, never run a competing Step-0 router, and never wrap
+built-in host dispatches in a `[ROLE:` envelope.
+
+On the first response to a new engineering task, classify once (first
+match wins) and announce one line:
+`Route: <N> (<mode>) — <reason> [Profile: <economy|balanced|quality|custom>]`.
+Legacy spellings `quota` and `same` are accepted and mapped by the
+Model Selection reference; announce the canonical profile.
+
+| Route | Trigger | Topology |
+|---|---|---|
+| 0 Explicit override | `/start-superpowers`, `/start-superpowers-multimodel`, or your partner asks for subagents or a named mode/profile | Apply it. `mode=subagents` bypasses Route 1 for code mutations. |
+| 1 Surgical | Read-only Q&A/lookup, or a known-cause edit to at most 2 coupled files and under 150 lines, with no creative or behavioral design left open | Direct in this context after any required brainstorming approval; run the project tests. Escalate to Route 4 if scope grows or tests fail. |
+| 2 Open survey | Broad exploration (9+ files) or unclear boundaries | `architect` for the boundary map plus sharded `research` agents (at most 10 files or 150 KB per shard), each with an explicit model. |
+| 3 Persistent bug | A bug survives 2+ fix attempts, or involves race/state corruption | superpowers:systematic-debugging governs: root cause first, then a delegated fix only from that evidence. |
+| 4 Coupled feature | Settled design touching 3–8 coupled files | A plan if none exists, then the chosen executor; final review plus the verifier gate. |
+| 5 Architectural | Cross-package refactor, interface/schema migration, security-critical work | `architect` map, two parallel `planner` candidates synthesized by you, then execution; Tier 3 dual review in SDD. |
+| 6 Parallel domains | 3+ independent slices with zero shared state | superpowers:dispatching-parallel-agents, then the verifier gate on the integrated result. |
+| 7 Human-gated design, plan, or skill | Underspecified feature, `/design`, `/plan`, or skill authoring | The governing skill leads; delegate its specialist steps (codesigner/drafter, planner, skills-implementer/devil's advocate) when a subagent tool is available and mode is not `solo`. |
+
+Modes are `auto` (default: Route 1 allowed, specialists delegated),
+`solo` (no subagent dispatch; direct or inline paths), and
+`subagents` (strict delegation). A session command wins over
+`<repo-root>/.superpowers/config.json`, which wins over
+`~/.gemini/superpowers_config.json`, which wins over the defaults
+(`auto` + balanced, `max_concurrent_inherit: 8`). Persist a config
+only when your partner explicitly asks. The full role-to-model ladder,
+legacy `quota`/`same` mapping, quota guard, and the missing-subagent
+fallback adapter live in superpowers:subagent-driven-development's
+Model Selection reference — resolve every dispatch there, with an
+explicit `Model` wherever the tool offers one.
 
 ## Red Flags
 

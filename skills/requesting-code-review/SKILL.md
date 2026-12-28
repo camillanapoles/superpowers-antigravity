@@ -30,9 +30,17 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 **2. Dispatch code reviewer subagent:**
 
-Use `invoke_subagent` with `Workspace: "inherit"` — reviewers only need read access. For a whole-branch review — after completing a major feature, before merge — use `TypeName: "final-reviewer"`; for one task's diff or a small range (when stuck, before refactoring, after fixing a complex bug), use `TypeName: "code-reviewer"`. Both are bundled with this plugin. Fill the base template in [code-reviewer.md](code-reviewer.md) and append its `## Whole-Branch and Ad-Hoc Reviews` block inside the Prompt.
+Use `invoke_subagent` with `Workspace: "inherit"` — reviewers only need read access. For a whole-branch review — after completing a major feature, before merge — use `TypeName: "final-reviewer"`; for one task's diff or a small range (when stuck, before refactoring, after fixing a complex bug), use `TypeName: "code-reviewer"`. Both are bundled with this plugin. Fill the base template in [code-reviewer.md](code-reviewer.md) and append its `## Whole-Branch and Ad-Hoc Reviews` block inside the Prompt, wrapped in a `[ROLE: code-reviewer]` (or `[ROLE: final-reviewer]`) + `<SUBAGENT-STOP>` envelope. With no `Model` argument on the tool, dispatch `code-reviewer-flash` for a task or secondary review and the primary TypeName for a lead or final review.
 
 **Model per review:** specify `Model` on the dispatch — an omitted model inherits your session's, which is rarely the right spend twice. A small range or one task's diff takes Gemini Hydrogen (Medium), a subtle or risky change takes Gemini Helium (Medium), and the whole-branch final review takes the most capable model your tool lists: Gemini Neon (High), else Gemini Carbon (High), not `pro`; if your list has neither, use `inherit`. Choose from the values your tool definition lists, spelled as it spells them. The full ladder and the economy, balanced and quality profiles are in superpowers:subagent-driven-development's Model Selection reference; a model your partner names in chat for this review beats the ladder. If the TypeName is rejected, retry once with the prefixed name (`superpowers:final-reviewer` or `superpowers:code-reviewer`). If that is rejected too, read the agent's file — `agents/<name>.md`, two directories above this skill — and dispatch `TypeName: "self"` with that file's body (everything after its frontmatter) ahead of the filled template. Say which fallback ran when you report the review.
+
+**Tier 3 dual review (Best-of-N):** when your partner asks for it, or
+Route 5 applies, dispatch two `code-reviewer` agents in parallel over
+the same range — a lead at the judgment rung on architecture,
+contracts, and blast radius, and a secondary at the standard rung
+on security, errors, and tests — then report one combined,
+de-duplicated findings list. A lightweight lookup is not a review:
+use `research` (or `research-flash` with no `Model` argument) for it.
 
 **Placeholders:**
 - `{DESCRIPTION}` - Brief summary of what you built

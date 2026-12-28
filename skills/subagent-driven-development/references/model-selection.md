@@ -65,6 +65,24 @@ keeps the final review at the most capable model. Extra High thinking
 is never a profile default: it happens only when your partner asks for
 it, or a ruling ledgers why this diff earns it.
 
+Legacy multimodel spellings map onto these profiles; they never form a
+second ladder beside them. `/start-superpowers [auto|solo|subagents]
+[quota|same]` and `/start-superpowers-multimodel` set the Step-0 mode
+and profile from `skills/using-superpowers/SKILL.md`. Precedence is:
+session command, then `<repo-root>/.superpowers/config.json`, then
+`~/.gemini/superpowers_config.json`, then the defaults (`auto`,
+balanced). Persist a config file only when your partner explicitly
+asks, and create `<repo-root>/.superpowers/.gitignore` containing `*`
+before writing the workspace copy. `quota` resolves to economy;
+`same` resolves to custom session parity (an explicit dispatch
+`Model: "inherit"` wherever the argument exists — a ledgered partner
+choice, never a silent omission). A config `role_models` entry is an
+exact partner override for that TypeName when its value is listed by
+the tool. `max_concurrent_inherit` (default 8) caps concurrent
+dispatches resolved to `inherit`; batch the rest into waves. Append
+the legacy spelling to the Setup ledger line when one was used, for
+example `(legacy quota→economy, mode=subagents, max_concurrent_inherit=8)`.
+
 ## 3. The role ladder (balanced, Gemini values present)
 
 | Role | Dispatch `Model` |
@@ -76,10 +94,25 @@ it, or a ruling ledgers why this diff earns it.
 | Code reviewer | Gemini Helium (Medium); a subtle, concurrency, security or whole-range change takes Gemini Neon (High), else Gemini Carbon (High) |
 | Re-reviewer, scoped fix diff | Gemini Hydrogen (Low) for a small fix, (Medium) for a multi-file fix |
 | Final whole-branch reviewer | Gemini Neon (High), else Gemini Carbon (High), not `pro` |
+| Architect / codesigner (boundary and design judgment) | Gemini Neon (High), else Gemini Carbon (High); economy takes Gemini Helium (High) |
+| Planner, Tier 2 coupled plan | Gemini Hydrogen (Medium) |
+| Planner, Tier 3 candidate plan | Gemini Helium (High); quality takes Gemini Neon (High), else Gemini Carbon (High) |
+| Designdoc drafter (from a grounded handoff) | Gemini Hydrogen (Medium); economy takes (Low) |
+| Research shard (`research`, read-only) | Gemini Hydrogen (Medium); a simple lookup takes (Low) |
+| Verifier (independent suite and git-hygiene gate) | Gemini Hydrogen (Medium); economy takes (Low) |
+| Skills implementer | Gemini Helium (Medium) for a mechanical edit, (High) for a new or discipline skill |
+| Skills devil's advocate (adversarial audit) | Gemini Helium (High); economy takes Gemini Helium (Medium) |
+| Tier 3 lead code reviewer | Gemini Neon (High), else Gemini Carbon (High) |
+| Tier 3 secondary code reviewer | Gemini Hydrogen (Medium); a subtle slice takes Gemini Helium (Medium) |
 | Builder check (brainstorming, `self`) | Gemini Hydrogen (Medium) |
-| Parallel investigation agent (`self`, read-only) | Gemini Hydrogen (Medium); a simple lookup takes (Low) |
+| Parallel investigation agent (`research`, read-only) | Gemini Hydrogen (Medium); a simple lookup takes (Low) |
 | Session analyst (diagnosing, one per dimension) | Gemini Hydrogen (Medium) |
 | Bundle scrubber (diagnosing, mechanical rewrite) | Gemini Hydrogen (Low) |
+
+A Tier 3 plan runs Best-of-N at planning time: two `planner`
+candidates in parallel at the Tier 3 rung (into separate destinations
+under `.superpowers/planning/<slug>/`), synthesized by the controller
+into one plan — never pasted wholesale. Tier 2 takes one planner.
 
 Turn count beats token price: the cheapest tier only earns its place
 when the task text contains the complete code or the fix is single-file
@@ -100,14 +133,26 @@ brand the list does not spell.
   `pro` as costly until observed otherwise: under a Neon parent it ran
   the Extra High effort tier.
 - No `Model` argument at all: dispatch `implementer-flash` for
-  transcription and `implementer-pro` for escalation, and every other
-  role runs on your session's model. Those two agents set their tier in
-  frontmatter, so a dispatch `Model` would be ignored on them; that is
-  why they are only the no-argument fallback.
+  transcription and `implementer-pro` for escalation; for the other
+  economy roles dispatch their `*-flash` twin (`spec-reviewer-flash`,
+  `code-reviewer-flash`, `re-reviewer-flash`, `verifier-flash`,
+  `planner-flash`, `designdoc-drafter-flash`, or `research-flash` for a
+  read-only shard), and every judgment role runs on your session's
+  model. Those agents set their tier in frontmatter, so a dispatch
+  `Model` would be ignored on them; that is why they are only the
+  no-argument fallback. Say in the report that parallel dispatches
+  then multiply the session model's cost.
 - A `Model` value is rejected as unknown: retry that dispatch once
   with `inherit`, ledger `Setup: model fallback inherit (<role>)` at
   the next ledger line, and keep going. Never retry by inventing a
   variant spelling.
+- A dispatch fails with quota or capacity pressure (for example a
+  `429 RESOURCE_EXHAUSTED`): step that role down one ladder rung or
+  effort step (floor Low), or to its `*-flash` twin when there is no
+  `Model` argument, ledger `Ruling: <role> stepped down after quota/capacity — <risk>`,
+  and retry that one dispatch. Never answer pressure by dispatching a
+  fresh parallel worker on the same task, and never loop: at the floor,
+  stop and tell your partner which reset the usage reading names.
 
 ## 5. Quota guard (the subscription, not an invoice)
 
@@ -151,3 +196,44 @@ Say this once, as a notice with the other Setup notices, when the
 profile and the session model disagree (for example an economy profile
 requested inside a Neon Extra High session). It is not a stop: record
 the ruling and start Task 1.
+
+## 7. Missing-subagent fallback adapter
+
+Use this adapter when a dispatch is rejected as an unknown or
+not-allowed `TypeName`. It is the canonical form of the multimodel
+fork's standalone fallback adapter; keep the phases, change only the
+model resolution to sections 1–4 above.
+
+**Phase 1 — declared registration tool.** Only if your tool list
+declares `define_subagent`: read `agents/<role>.md`, take its
+`description` and the body below the closing frontmatter delimiter,
+and call `define_subagent` with the exact parameter names your tool
+definition spells (PascalCase and snake_case shapes both exist in the
+field; copy yours, never guess). Keep `EnableSubagentTools: false`
+(or `enable_subagent_tools: false`) and MCP tools off, so a leaf
+worker can never spawn a nested dispatch. Set write tools on only
+for roles that write or run suites (`implementer`, `planner`,
+`codesigner`, `designdoc-drafter`, `skills-implementer`,
+`bundle-scrubber`); keep them off for read-only roles (`architect`,
+`research-flash`, `verifier`, reviewers, `skills-devils-advocate`).
+Then retry the original dispatch once.
+
+**Phase 2 — prefixed retry, then `self`.** Retry the bare TypeName
+once as `superpowers:<name>`. If that is also rejected, dispatch the
+built-in `self` subagent with the agent file's body pasted ahead of
+the prompt and ledger the fallback (SDD uses its pinned
+`Setup: self subagent for <name> (bundled agent unavailable)` line).
+Begin every specialist prompt with the hermetic envelope — `[ROLE:
+<role>]`, `<SUBAGENT-STOP>`, then `GOAL:`, `TASK:`, `SCOPE:`,
+`CONTEXT:`, `CONSTRAINTS:`, `VERIFICATION:`, and optional `SKILLS:` —
+so a leaf worker never reloads orchestrator routing.
+
+**Phase 3 — the host skill's no-tool path.** If `self` is rejected or
+there is no subagent tool, do not silently become the worker inside
+the same skill where that skill forbids it: subagent-driven
+development asks once whether to continue inline with
+superpowers:executing-plans or stop; executing-plans performs its
+final review itself; a read-only specialist step may be executed
+inline by the controller under the same return format, ledgered as
+`Ruling: <role> executed inline via fallback adapter — <what failed>`.
+No phase skips a review or verification gate.

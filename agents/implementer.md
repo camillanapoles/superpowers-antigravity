@@ -17,6 +17,10 @@ tools:
   - manage_task
 ---
 
+<SUBAGENT-STOP>
+Leaf worker contract: Accept `[ROLE: implementer]` handoff envelopes (`GOAL`, `TASK`, `SCOPE`, `CONTEXT`, `CONSTRAINTS`, `VERIFICATION`, `SKILLS`). Execute directly as a leaf subagent. Never spawn subagents or load orchestrator routing skills.
+</SUBAGENT-STOP>
+
 ## Before You Begin
 
 If you have questions about:

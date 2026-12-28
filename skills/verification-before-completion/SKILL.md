@@ -35,6 +35,19 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
+## Independent Verifier Dispatch
+
+When a subagent tool is available and the claim completes a branch,
+a plan, or a parallel integration, dispatch the bundled `verifier`
+read-only (its ladder rung from Model Selection, `Workspace:
+"inherit"`) with a `[ROLE: verifier]` envelope naming the exact
+commands and range. Its report counts as evidence only when it
+quotes the commands actually run, their exit codes and counts, and
+`git status --porcelain` output — a bare VERIFIED is a claim, not
+evidence. You still own the gate: a FAILED verdict enters your fix
+pass, and an unavailable verifier means you run the commands
+yourself and say so.
+
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |

@@ -21,6 +21,33 @@ implementation plan, and this skill writes it. Write one plan — this skill's f
 skill's save path — and finish with this skill's handoff. Never draft a second, built-in plan
 beside it.
 
+## Plan Delegation by Tier
+
+Classify the work before you draft (Route 4 or Route 5 in
+superpowers:using-superpowers) and carry the tier into the header
+below. When a subagent tool is available and mode is not `solo`, you
+may delegate the drafting; the self-review checklist below stays
+yours either way:
+
+- **Tier 2 Coupled (3–8 coupled files):** dispatch one `planner` at
+  its ladder rung to write the plan at the save path, wrapped in a
+  `[ROLE: planner]` envelope naming the spec, the destination, and
+  the header contract. Then run the checklist, fix what it finds,
+  and hand off as below. Its `*-flash` twin is for a tool with no
+  `Model` argument.
+- **Tier 3 Architectural (cross-package, interface/schema migration,
+  or security-critical):** dispatch one `architect` at the judgment
+  rung for the boundary map if none exists, then two `planner`
+  candidates in parallel at the Tier 3 rung. Give each candidate its
+  own destination under `<repo-root>/.superpowers/planning/<slug>/`
+  (git-ignored scratch; ensure `.superpowers/.gitignore` contains
+  `*`) so they never collide. Read both, synthesize one final plan
+  yourself — never paste a candidate wholesale — then run the
+  checklist on the synthesis.
+
+With no subagent tool or in `solo` mode, write the plan yourself,
+exactly as the rest of this skill describes.
+
 ## Scope Check
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
@@ -83,6 +110,8 @@ Include a Mermaid diagram showing component relationships and data flow. This di
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
+
+**Tier:** [Tier 2 Coupled | Tier 3 Architectural]
 
 ## Global Constraints
 

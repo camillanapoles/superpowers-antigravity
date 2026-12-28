@@ -1,5 +1,27 @@
 # Superpowers Release Notes
 
+## v7.1.0.3 (2026-12-28)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Multimodel routing unified onto the complete v7.1.0 main tree
+* Step-0 router adds auto, solo and subagents modes
+* Specialist agents cover architecture, planning, verification and skills audit
+* Tier 3 Best-of-N planning and dual code review
+* Verifier gate closes every executor run independently
+* Legacy quota and same spellings map onto current profiles
+* Missing-subagent fallback adapter covers registration, prefixed and self paths
+
+### Platform Notes
+
+* Flash twins serve only tools without a Model argument
+* Display-name ladder stays canonical; tier labels never name models
+* Undocumented hidden frontmatter key dropped from every agent
+
+---
+
 ## v7.1.0.2 (2026-12-28)
 
 A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.

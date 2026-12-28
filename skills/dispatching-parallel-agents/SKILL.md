@@ -67,9 +67,9 @@ Each agent gets:
 
 ```
 invoke_subagent(Subagents: [
-  {TypeName: "self", Role: "Fix abort tests", Prompt: "Fix agent-tool-abort.test.ts failures...", Model: "Gemini Hydrogen (Medium)"},
-  {TypeName: "self", Role: "Fix batch tests", Prompt: "Fix batch-completion-behavior.test.ts failures...", Model: "Gemini Hydrogen (Medium)"},
-  {TypeName: "self", Role: "Fix race tests", Prompt: "Fix tool-approval-race-conditions.test.ts failures...", Model: "Gemini Hydrogen (Medium)"}
+  {TypeName: "implementer", Role: "Fix abort tests", Prompt: "[ROLE: implementer]\n<SUBAGENT-STOP>\nGOAL: Fix agent-tool-abort.test.ts failures. TASK: ... SCOPE: agent-tool-abort.test.ts only. CONSTRAINTS: leaf worker only. VERIFICATION: <named tests>", Model: "Gemini Hydrogen (Medium)"},
+  {TypeName: "implementer", Role: "Fix batch tests", Prompt: "[ROLE: implementer]\n<SUBAGENT-STOP>\nGOAL: Fix batch-completion-behavior.test.ts failures. TASK: ... SCOPE: batch-completion-behavior.test.ts only. CONSTRAINTS: leaf worker only. VERIFICATION: <named tests>", Model: "Gemini Hydrogen (Medium)"},
+  {TypeName: "implementer", Role: "Fix race tests", Prompt: "[ROLE: implementer]\n<SUBAGENT-STOP>\nGOAL: Fix tool-approval-race-conditions.test.ts failures. TASK: ... SCOPE: tool-approval-race-conditions.test.ts only. CONSTRAINTS: leaf worker only. VERIFICATION: <named tests>", Model: "Gemini Hydrogen (Medium)"}
 ])
 // All three run concurrently. If your tool takes one subagent per call, make all three calls in the same turn.
 ```
@@ -82,9 +82,14 @@ invoke_subagent(Subagents: [
 | Editing different files, no commits | `Workspace: "inherit"` | Same checkout as yours — tell each agent not to commit; you commit after all return |
 | Read-only investigation | `Workspace: "inherit"` | Same checkout as yours |
 
+Editing shards dispatch the bundled `implementer`; read-only shards
+dispatch the built-in `research` (or `research-flash` when the tool has
+no `Model` argument). Never make share the default just because the
+slices look disjoint — its change-back path stays unverified.
+
 `Workspace: "share"` is documented as a new working copy that shares the repository's storage; how its changes come back is unverified, so it is not recommended.
 
-**Model per agent:** specify `Model` on every dispatch — an omitted model inherits your session's, often the most capable and most expensive, for work that usually needs a mid-tier model. Read-only investigations and standard fixes take Gemini Hydrogen (Medium) (a simple lookup takes (Low)); an agent writing from a prompt that contains the complete fix takes the cheap tier, and design judgment takes Gemini Helium (High). Choose from the values your tool definition lists, spelled as it spells them; the full ladder, the economy and quality profiles, and the quota guard are in superpowers:subagent-driven-development's Model Selection reference. If your tool has no `Model` argument, every parallel agent runs on your session's model — say so in the report, since parallel dispatch then multiplies the session model's cost by the agent count.
+**Model per agent:** specify `Model` on every dispatch — an omitted model inherits your session's, often the most capable and most expensive, for work that usually needs a mid-tier model. Read-only investigations and standard fixes take Gemini Hydrogen (Medium) (a simple lookup takes (Low)); an agent writing from a prompt that contains the complete fix takes the cheap tier, and design judgment takes Gemini Helium (High). Choose from the values your tool definition lists, spelled as it spells them; the full ladder, the economy and quality profiles, and the quota guard are in superpowers:subagent-driven-development's Model Selection reference. If your tool has no `Model` argument, dispatch `implementer-flash` for complete-fix shards, `implementer-pro` for an escalation shard, and `research-flash` for read-only shards; every other parallel agent runs on your session's model — say so in the report, since parallel dispatch then multiplies the session model's cost by the agent count. Cap concurrent dispatches resolved to `inherit` at `max_concurrent_inherit` (default 8) and wave the rest.
 
 ### 4. Review and Integrate
 
@@ -93,10 +98,16 @@ Use `manage_subagents` with `Action: "list"` to check which agents are still run
 - Verify fixes don't conflict
 - Run full test suite
 - Integrate all changes
+- Dispatch one `verifier` at its ladder rung (`[ROLE: verifier]`
+  envelope, `Workspace: "inherit"`) to re-run the full suite and check
+  `git status --porcelain` on the integrated result before you call
+  Route 6 done; if `verifier` is unavailable after the fallback
+  adapter, your own suite run is the evidence — say so.
 
 ## Agent Prompt Structure
 
 Good agent prompts are:
+0. **Enveloped** - open with `[ROLE: <role>]` + `<SUBAGENT-STOP>`, then `GOAL`, `TASK`, `SCOPE`, `CONTEXT`, `CONSTRAINTS`, `VERIFICATION` fields
 1. **Focused** - One clear problem domain
 2. **Self-contained** - All context needed to understand the problem
 3. **Specific about output** - What should the agent return?

@@ -2,7 +2,10 @@
 
 Part of superpowers:executing-plans, in Final Review.
 
-Sort the findings before you act on any of them. The reviewer's severity
+Sort the findings before you act on any of them. Verifier failures
+(a red suite, a failed closing check, a dirty tree) enter the same
+sort: a failing suite is Critical, hygiene failures are graded by
+what they would ship. The reviewer's severity
 labels are advice; the gate is yours. Its "Declined to judge" list is
 yours too: every line there is a ruling you make and ledger, exactly like
 a plan conflict — `Final: Ruling: <behavior the reviewer set aside> —

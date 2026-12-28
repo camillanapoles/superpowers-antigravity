@@ -44,6 +44,29 @@ A **skill** is a reference guide for proven techniques, patterns, or tools. Skil
 
 The entire skill creation process follows RED-GREEN-REFACTOR.
 
+## Delegated Authoring and Audit (optional)
+
+You own the RED baseline, the no-guidance control, and the final
+GREEN verdict — delegation never outsources watching the failure.
+When a subagent tool is available and mode is not `solo`, split the
+remaining work across the two skill specialists:
+
+1. **Author:** dispatch `skills-implementer` in a `[ROLE:
+   skills-implementer]` envelope (`Workspace: "inherit"`, one skill
+   at a time) with the observed baseline failures, the acceptance
+   checks, and the exact files it may touch, to draft or edit the
+   `SKILL.md` and its structural tests. You then verify GREEN and
+   the pressure scenarios yourself, as below.
+2. **Audit:** dispatch `skills-devils-advocate` read-only
+   (`Workspace: "inherit"`) to hunt CSO description leaks,
+   rationalization loopholes, tool-purity breaks, and platform
+   inaccuracies. Send Critical/Important findings back to the same
+   implementer conversation for at most two audit cycles, then rule
+   on anything still open and ledger the ruling.
+
+With no subagent tool or in `solo` mode, author and self-audit
+inline; the process below is unchanged.
+
 ## When to Create a Skill
 
 **Create when:**

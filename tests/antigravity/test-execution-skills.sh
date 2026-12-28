@@ -134,10 +134,16 @@ check_E7() {
   verdict E7 "executors keep their restored lines and ledger strings"
 }
 check_E9() {
-  local t
-  for t in list_dir grep_search find_by_name define_subagent; do must_lack skills/executing-plans "$t"; done
-  for t in list_dir grep_search find_by_name define_subagent; do must_lack skills/subagent-driven-development "$t"; done
-  verdict E9 'no executor names a retired or excluded tool'
+  local t d hits
+  for t in list_dir grep_search find_by_name; do must_lack skills/executing-plans "$t"; done
+  for t in list_dir grep_search find_by_name; do must_lack skills/subagent-driven-development "$t"; done
+  # define_subagent is named only inside Model Selection §7's fallback
+  # adapter (both byte-identical copies), never as executor prose.
+  for d in executing-plans subagent-driven-development; do
+    hits="$(grep -rnF -- 'define_subagent' "$ROOT/skills/$d" 2>/dev/null | grep -vF 'references/model-selection.md' || true)"
+    [ -z "$hits" ] || problem "skills/$d: define_subagent outside references/model-selection.md: $hits"
+  done
+  verdict E9 'no executor names a retired tool; define_subagent only in the fallback adapter'
 }
 check_E10() {
   must_lack skills 'using-superpowers/references'
@@ -174,6 +180,23 @@ check_E18() {
   must_have skills/writing-plans/SKILL.md 'one fresh reviewer on the most capable model'
   for f in $d/SKILL.md skills/executing-plans/SKILL.md; do must_have "$f" 'is Gemini Neon (High), else Gemini Carbon (High), not `pro`'; done
   verdict E18 "model selection is upstream's, with a Model on every dispatch"
+}
+
+check_E20() {
+  local sdd=skills/subagent-driven-development/SKILL.md ep=skills/executing-plans/SKILL.md
+  for s in 'fallback adapter' 'Best-of-N' '*-flash` twin' 'max_concurrent_inherit'; do
+    must_have skills/subagent-driven-development/references/model-selection.md "$s"
+    must_have skills/executing-plans/references/model-selection.md "$s"
+  done
+  must_have "$sdd" 'Tier 3 dual code review'
+  must_have "$sdd" 'verifier-prompt.md'
+  must_have "$sdd" 'multimodel'
+  must_have 'skills/subagent-driven-development/references/final-review.md' 'verifier'
+  must_have "$ep" 'the verifier gate below'
+  must_lack "$ep" 'define_subagent'
+  must_have skills/subagent-driven-development/verifier-prompt.md 'verifier-flash'
+  must_have skills/subagent-driven-development/verifier-prompt.md 'Workspace: "inherit"'
+  verdict E20 'multimodel bridge: fallback adapter, tier-3 dual review, verifier gate'
 }
 
 check_E19() {

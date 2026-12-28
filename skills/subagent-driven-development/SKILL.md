@@ -146,7 +146,7 @@ a ledger file, not only in the task.md artifact. If your tools include a step ch
   deferred minors are not in git: they are lost.
 - Each implementer dispatch gets a ledger line, in the same step as your other bookkeeping: `Task <N>: dispatched implementer <conversation ID> (base <base7>[, round <R>])` — the bracketed part only for a rounds 4-5 dispatch. When you kill an implementer yourself (rounds 4-5), ledger `Task <N>: killed implementer <conversation ID> (round <R> takeover)` in the same step as the new dispatch line. If a dispatch result shows no conversation ID, write `(id unavailable)` in its place; that task resumes by a fresh dispatch. A task whose last line is `dispatched` is in flight: list your subagents (`manage_subagents`, `Action: "list"`) and find that conversation. Running — wait for its report. Idle — its report was lost with your context, so ask it to repeat the report (`send_message`). Errored — dispatch a fresh implementer with the task text, telling it that commits after BASE are its predecessor's and that its first action is `git status`. Killed, with no kill line of yours for it — your human partner stopped it: that is their instruction, not a failure. Ledger `Task <N>: partner instruction: stopped implementer` and handle it like the four stops; never re-dispatch it on your own.
 
-The roles ship as bundled agents — `implementer`, `implementer-flash`, `implementer-pro`, `spec-reviewer`, `code-reviewer`, `re-reviewer` and `final-reviewer` (defined in the plugin's `agents/` directory). No registration step: dispatch them by TypeName. Bundled agents are documented on Antigravity 2.0 and the CLI and observed working on 2.0; the IDE has no `invoke_subagent`, so there this skill takes the no-subagent-tool path below. If a dispatch is rejected with an unknown TypeName, dispatch it once more as `superpowers:<name>`. If that is rejected too, the plugin's agents are not being discovered — verify the plugin installation, then read the plugin's `agents/<name>.md` (`../../agents/<name>.md` from this skill's folder), dispatch the built-in `self` subagent with that file's body, below its closing `---`, pasted ahead of the prompt, and ledger `Setup: self subagent for <name> (bundled agent unavailable)`. If you have no subagent tool, or you cannot read the plugin's agent file, this skill cannot run here, and the method was your human partner's choice. Ask once with `ask_question` — at Setup if you have no subagent tool, or at the first dispatch that exhausts these steps, before any work on that task — whether to run the plan inline with superpowers:executing-plans (same workspace and ledger, one final review) or to stop so they can fix the installation. Ledger the answer as `Setup: <answer>`; for inline, load superpowers:executing-plans and continue from this ledger. A running plan never switches executors on its own.
+The roles ship as bundled agents — `implementer`, `implementer-flash`, `implementer-pro`, `spec-reviewer`, `code-reviewer`, `re-reviewer`, `final-reviewer` and `verifier`, plus the `*-flash` twins of the per-task reviewers and verifier for tools with no `Model` argument (defined in the plugin's `agents/` directory). No registration step: dispatch them by TypeName. Bundled agents are documented on Antigravity 2.0 and the CLI and observed working on 2.0; the IDE has no `invoke_subagent`, so there this skill takes the no-subagent-tool path below. Begin every specialist prompt with a `[ROLE: <role>]` + `<SUBAGENT-STOP>` envelope (GOAL/TASK/SCOPE/CONTEXT/CONSTRAINTS/VERIFICATION, optional SKILLS); core templates already open with the role line — do not repeat it. If a dispatch is rejected with an unknown TypeName, follow the missing-subagent fallback adapter in Model Selection §7 (declared registration tool first, then the `superpowers:<name>` retry, then `self`); when you reach `self`, verify the plugin installation, read the plugin's `agents/<name>.md` (`../../agents/<name>.md` from this skill's folder), paste its body, below its closing `---`, ahead of the prompt, and ledger `Setup: self subagent for <name> (bundled agent unavailable)`. If you have no subagent tool, or you cannot read the plugin's agent file, this skill cannot run here, and the method was your human partner's choice. Ask once with `ask_question` — at Setup if you have no subagent tool, or at the first dispatch that exhausts these steps, before any work on that task — whether to run the plan inline with superpowers:executing-plans (same workspace and ledger, one final review) or to stop so they can fix the installation. Ledger the answer as `Setup: <answer>`; for inline, load superpowers:executing-plans and continue from this ledger. A running plan never switches executors on its own.
 
 **Workspace isolation per role:**
 
@@ -157,6 +157,7 @@ The roles ship as bundled agents — `implementer`, `implementer-flash`, `implem
 | Code reviewer | `Workspace: "inherit"` | Read-only — only inspects code |
 | Re-reviewer | `Workspace: "inherit"` | Read-only — verifies the fix diff |
 | Final reviewer | `Workspace: "inherit"` | Read-only — reviews the whole branch |
+| Verifier | `Workspace: "inherit"` | Read-only — runs the suite and git hygiene independently before Finish |
 
 Read the plan once, extract all tasks with full text and context, and
 create a `task.md` artifact tracking each task's status — it belongs with your other artifacts, never in the repository or under `scratch/`. If the plan names
@@ -176,8 +177,14 @@ Read `references/model-selection.md` with `view_file` now and follow it:
 at Setup pick the economy, balanced, quality or custom profile from
 your partner's launching message, resolve every role to a concrete
 `Model` value your tool definition lists, and ledger the profile line
-it prescribes. The reference also carries the quota guard and the
-tier-only and no-argument fallbacks.
+it prescribes. The reference also carries the quota guard, the legacy
+multimodel `quota`/`same` and config mapping (§2), the specialist
+rungs (§3), the tier-only and no-argument fallbacks including the
+`*-flash` twins (§4), and the missing-subagent fallback adapter (§7).
+A plan whose header declares `**Tier:** Tier 3 Architectural` (or a
+Route 5 classification at Setup) runs the Tier 3 dual code review in
+the task loop below; every plan ends through the verifier gate in
+`references/final-review.md`.
 
 Use the least powerful model that can handle each role to conserve cost and increase speed.
 **Mechanical implementation tasks** (isolated functions, clear specs, 1-2 files): use a fast, cheap model. Most implementation tasks are mechanical when the plan is well-specified.
@@ -209,6 +216,13 @@ For each task, in plan order:
 1. Record BASE (`git rev-parse HEAD`) before dispatching — the review range and fix-round diffs need it. Fill `implementer-prompt.md`'s dynamic template with the task's plan range (Setup's `Plan map:`) and scene-setting context, choose the model by Model Selection, and dispatch: `invoke_subagent(Subagents: [{TypeName: "implementer", Role: "Implement Task <N>", Prompt: <filled template>, Workspace: "inherit", Model: "<per Model Selection>"}])`.
 2. Record the implementer's agent identity from the dispatch result (its conversation ID) — fix-loop rounds 1-3 resume this agent — and ledger the dispatch line (Setup).
 3. When the implementer reports DONE, check the range (below), then run the two review stages in order: `spec-reviewer` first, then `code-reviewer` (dispatch templates in Prompt Templates below). Findings from either stage enter The Fix Loop.
+
+**Tier 3 dual code review.** On a `**Tier:** Tier 3 Architectural`
+plan (or Route 5 at Setup), after spec compliance is clean dispatch
+two `code-reviewer` agents in parallel over the same checked range
+(lead at the judgment rung, secondary at the standard rung; slicing
+and de-duplication in `references/reviewer-prompts.md`) into the one
+fix loop. Tier 2 keeps the single code-quality review.
 
 **Check the range before every review dispatch** — each stage, each re-review, the final review: run `git rev-list --left-right --count <BASE>...<HEAD>` (`Cwd`: the repository root). `<HEAD>` is your checkout's `git rev-parse HEAD` once the implementer reports, or once you have committed its reported work. It must print `0` and then a number above `0`: a first number above `0` means HEAD does not descend from BASE; a second number of `0` means the range is empty. Either way, do not dispatch: find where the commits went first. In a fix round whose implementer committed nothing, the check fails by design: count the round with its findings NOT ADDRESSED and do not dispatch the re-review. A reviewer's `RANGE INVALID` reply is the same failure.
 
@@ -267,6 +281,7 @@ In the `subagent-driven-development` skill directory:
 - `spec-reviewer-prompt.md` — dynamic dispatch template — the static role lives in `agents/spec-reviewer.md`
 - `code-quality-reviewer-prompt.md` — dynamic dispatch template — the static role lives in `agents/code-reviewer.md`
 - `re-review-prompt.md` — dynamic dispatch template — the static role lives in `agents/re-reviewer.md`
+- `verifier-prompt.md` — dynamic dispatch template for the independent final verification gate — the static role lives in `agents/verifier.md`
 - `code-reviewer.md` (located in the `requesting-code-review` skill directory) — dynamic dispatch template, also the final review's template (dispatched to the bundled `final-reviewer`) — the static roles live in `agents/code-reviewer.md` and `agents/final-reviewer.md`
 
 ## Example Workflow
