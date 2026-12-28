@@ -1,5 +1,21 @@
 # Superpowers Release Notes
 
+## v7.1.0.4 (2026-12-28)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Installation now routes to the camillanapoles owner repository
+* Plugin metadata, diagnosis issues and site links follow the same owner
+* README documents multimodel routing and fork additions
+
+### Platform Notes
+
+* Roundpilot and upstream credits remain as lineage attribution
+
+---
+
 ## v7.1.0.3 (2026-12-28)
 
 A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.

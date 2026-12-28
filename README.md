@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/roundpilot/superpowers-antigravity#-installation"><img src="https://img.shields.io/badge/Install-Guide-blue?style=for-the-badge" alt="Install"></a>
-  <a href="https://github.com/roundpilot/superpowers-antigravity/blob/main/RELEASE-NOTES.md"><img src="https://img.shields.io/badge/Version-7.1.0-green?style=for-the-badge" alt="Version 7.1.0"></a>
+  <a href="https://github.com/camillanapoles/superpowers-antigravity#-installation"><img src="https://img.shields.io/badge/Install-Guide-blue?style=for-the-badge" alt="Install"></a>
+  <a href="https://github.com/camillanapoles/superpowers-antigravity/blob/main/RELEASE-NOTES.md"><img src="https://img.shields.io/badge/Version-7.1.0-green?style=for-the-badge" alt="Version 7.1.0"></a>
   <a href="https://github.com/obra/superpowers"><img src="https://img.shields.io/badge/Fork%20of-obra%2Fsuperpowers-purple?style=for-the-badge" alt="Fork of obra/superpowers"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
 </p>
@@ -21,13 +21,13 @@
 **Quick install.** CLI:
 
 ```bash
-agy plugin install https://github.com/roundpilot/superpowers-antigravity
+agy plugin install https://github.com/camillanapoles/superpowers-antigravity
 ```
 
 2.0 app and IDE (macOS / Linux; Windows and workspace installs are under [Installation](#-installation)):
 
 ```bash
-git clone https://github.com/roundpilot/superpowers-antigravity ~/.gemini/config/plugins/superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity ~/.gemini/config/plugins/superpowers
 ```
 
 ---
@@ -163,12 +163,12 @@ A workspace install (`.agents/plugins/superpowers`) is project-level. In a 2.0 P
 
 **Global plugin** (available in all projects):
 ```bash
-git clone https://github.com/roundpilot/superpowers-antigravity ~/.gemini/config/plugins/superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity ~/.gemini/config/plugins/superpowers
 ```
 
 **Workspace plugin** (project-level only):
 ```bash
-git clone https://github.com/roundpilot/superpowers-antigravity .agents/plugins/superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity .agents/plugins/superpowers
 ```
 
 **Update later:**
@@ -180,12 +180,12 @@ cd ~/.gemini/config/plugins/superpowers && git pull
 
 **Global plugin** (available in all projects):
 ```powershell
-git clone https://github.com/roundpilot/superpowers-antigravity "$env:USERPROFILE\.gemini\config\plugins\superpowers"
+git clone https://github.com/camillanapoles/superpowers-antigravity "$env:USERPROFILE\.gemini\config\plugins\superpowers"
 ```
 
 **Workspace plugin** (project-level only):
 ```powershell
-git clone https://github.com/roundpilot/superpowers-antigravity .agents\plugins\superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity .agents\plugins\superpowers
 ```
 
 **Update later:**
@@ -201,10 +201,10 @@ If you run the **Windows Antigravity IDE** but your workspace is in **WSL**:
 
 ```bash
 # Global plugin (installed on Windows side):
-git clone https://github.com/roundpilot/superpowers-antigravity /mnt/c/Users/$USER/.gemini/config/plugins/superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity /mnt/c/Users/$USER/.gemini/config/plugins/superpowers
 
 # Workspace plugin (inside your WSL workspace):
-git clone https://github.com/roundpilot/superpowers-antigravity /path/to/your/wsl/project/.agents/plugins/superpowers
+git clone https://github.com/camillanapoles/superpowers-antigravity /path/to/your/wsl/project/.agents/plugins/superpowers
 ```
 
 #### Manual installation for the 2.0 app and the IDE (no git required)
@@ -214,7 +214,7 @@ git clone https://github.com/roundpilot/superpowers-antigravity /path/to/your/ws
 
 **macOS / Linux:**
 ```bash
-curl -L https://github.com/roundpilot/superpowers-antigravity/archive/refs/heads/main.zip -o superpowers.zip
+curl -L https://github.com/camillanapoles/superpowers-antigravity/archive/refs/heads/main.zip -o superpowers.zip
 unzip superpowers.zip
 mkdir -p ~/.gemini/config/plugins
 mv superpowers-antigravity-main ~/.gemini/config/plugins/superpowers
@@ -223,7 +223,7 @@ rm superpowers.zip
 
 **Windows (PowerShell):**
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/roundpilot/superpowers-antigravity/archive/refs/heads/main.zip" -OutFile superpowers.zip
+Invoke-WebRequest -Uri "https://github.com/camillanapoles/superpowers-antigravity/archive/refs/heads/main.zip" -OutFile superpowers.zip
 Expand-Archive superpowers.zip -DestinationPath .
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\plugins"
 Move-Item superpowers-antigravity-main "$env:USERPROFILE\.gemini\config\plugins\superpowers"
@@ -240,7 +240,7 @@ If you previously installed from `roundpilot/superpowers`, update your remote:
 
 ```bash
 cd ~/.gemini/config/plugins/superpowers
-git remote set-url origin https://github.com/roundpilot/superpowers-antigravity.git
+git remote set-url origin https://github.com/camillanapoles/superpowers-antigravity.git
 git pull
 ```
 
@@ -251,13 +251,13 @@ git pull
 ### Antigravity CLI (`agy`)
 
 ```bash
-agy plugin install https://github.com/roundpilot/superpowers-antigravity
+agy plugin install https://github.com/camillanapoles/superpowers-antigravity
 ```
 
 If the CLI rejects the URL, clone the repository and install from the folder (to update this way, run `git -C <dir> pull`, then install again):
 
 ```bash
-git clone https://github.com/roundpilot/superpowers-antigravity <dir>
+git clone https://github.com/camillanapoles/superpowers-antigravity <dir>
 agy plugin install <dir>
 ```
 
@@ -374,6 +374,20 @@ The terminal (`agy`) is where the subscription is spent and where you can see it
 Current families, by plan: Gemini Neon and Gemini Carbon (paid Pro, Ultra, Enterprise; never Free or Plus), and Gemini Helium and Gemini Hydrogen (every plan; Helium is the default on Free, Plus and standard Pro trials). Orchestrator is a main-session planner-plus-executor choice, never a subagent model. Gemini Argon, the Gemini 3.x Flash models and Gemini 3.1 Pro remain only in the Enterprise catalog, and GPT-OSS-120b and the Claude 4.6 models are gone from the official table — on a personal account their slugs fail with "not recognized as a known model" (headless mode exits 1 on an unknown `--model` instead of falling back).
 
 Quota is two shared groups — Gemini models in one, Claude and GPT models in the other — each with a five-hour and a weekly bucket; limits follow the amount of work per prompt, and costlier models drain more on the same prompt. Executors read `agy usage --json` once before a long plan when they can, and step dispatch effort down (ledgered as a ruling, floor Low) when the Gemini bucket runs low instead of silently inheriting the session model. For inline execution and diagnosing there is no per-task dispatch to tune: the session model is the spend, so launch it on purpose, for example `agy --model gemini-4-hydrogen-medium` for balanced inline work and a Neon slug only where your subscription includes it. One long warm session also spends less than many cold `agy -p` launches: each fresh process starts with a cold prompt cache (the official streaming example shows `cache_read_tokens` going from 0 on turn 1 to 30,214 on turn 2 of one session).
+
+### Multimodel routing and this fork's updates (v7.1.0.2–v7.1.0.3)
+
+This repository is the home of the unified tree: the complete Antigravity port above, plus the multimodel routing layer adapted from [yottabit42/superpowers-agy-multimodel](https://github.com/yottabit42/superpowers-agy-multimodel) and this fork's own updates. Install from here — every install command above routes to `camillanapoles/superpowers-antigravity`; the roundpilot fork remains the lineage the Antigravity port descends from, and obra/superpowers remains the upstream of the methodology.
+
+What the multimodel layer added, mapped onto today's ladder (never onto stale Flash/Pro model names):
+
+- **Step-0 routing** in `using-superpowers`: every task is classified once (Routes 0–7, from surgical fixes to architectural work) into a topology — direct, sharded research, delegated planning, parallel agents, or a governing skill — with modes `auto` (default), `solo` and `subagents`, explicit host yield, and a config cascade (session command, then repo `.superpowers/config.json`, then global config, then defaults). Persisted only when you ask.
+- **Start commands:** `/start-superpowers` switches mode and model profile for the session; `/start-superpowers-multimodel` is the strict form (every mutation delegated). Legacy multimodel spellings still work and resolve onto the current profiles: `quota` → economy, `same` → custom session parity.
+- **Specialist agents** (see the Bundled agents table): `architect` and `codesigner` for boundary maps and adversarial design review, `planner` and `designdoc-drafter` for delegated plan/spec drafting, `verifier` as an independent suite-and-hygiene gate, `research-flash` for read-only shards, `skills-implementer` and `skills-devils-advocate` for skill authoring and audit, the `superpowers-multimodel` orchestrator as main agent, and `*-flash` twins reserved for tools without a `Model` argument.
+- **Tiered planning and review:** Tier 2 plans delegate to one planner; Tier 3 architectural plans run Best-of-N (two planner candidates synthesized by the controller) and a dual code review (lead plus secondary) in subagent-driven development. Every executor run ends through the verifier gate before it can be called done.
+- **Missing-subagent fallback adapter:** when a dispatch is rejected as unknown, one canonical path applies everywhere — declared registration tool, then the `superpowers:` prefixed retry, then the built-in `self` subagent with the agent file's body — without ever skipping a review or verification gate.
+
+What this fork added on top (v7.1.0.2): economy, balanced, quality and custom model profiles resolved at Setup and ledgered; an explicit `Model` on every dispatch site (implementers, reviewers, parallel agents, builder check, diagnosing analysts) instead of silent session-model inheritance; the quota guard that reads `agy usage --json` once before long plans and steps effort down under pressure; and a claim-by-claim validation of every model statement against the official Antigravity documentation. The design decisions, conflict resolutions and continuity rules are recorded in [docs/superpowers/specs](docs/superpowers/specs/2026-12-28-multimodel-unification-matrix.md).
 
 ## 🧭 Philosophy
 
