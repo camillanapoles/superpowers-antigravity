@@ -118,6 +118,19 @@ Before your first edit, read
 
 Approvals can pause an unattended run. If your commands run in a terminal sandbox, a commit may need to run outside it — the sandbox can keep `.git` read-only — and that waits for your human partner's approval unless an allow rule covers it; where their settings review commands or edits, more waits. Before Task 1, tell your human partner in one line what may wait for approval: the git commands you and your reviewers run on every task (`git rev-parse`, `git rev-list`, `git merge-base`, `git diff`, `git log`, `git status`), the plan's test commands, `git add` and `git commit`, and — where edits pause for review — every file edit. Never change their permission settings yourself. This is a notice, not a stop: start Task 1.
 
+Read [references/model-selection.md](references/model-selection.md) with
+`view_file` now and follow it. Inline, your own session model does every
+task, so the profile choice is a launch choice: when your partner asked
+for an economy or quality profile at launch and this session's model
+disagrees, say so in one Setup line with the slug they can relaunch on
+(section 6 of the reference), ledger the ruling, and start Task 1 — a
+running session never switches its own model. Legacy multimodel
+spellings (`quota`, `same`, `/start-superpowers`) map in that
+reference §2. The dispatches this skill makes — the final review and
+the verifier gate below — take their `Model` values from the same
+ladder, its `*-flash` twins only when the tool has no `Model`
+argument.
+
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
 failure as a controller re-dispatching them, paid for in your own context.
@@ -230,6 +243,14 @@ notes (self-review, execution handoff) are not steps.
 Compute MERGE_BASE — the commit the branch started from, `git merge-base <base-branch> HEAD` (e.g. `git merge-base main HEAD`) — and check the range before the review starts: `git rev-list --left-right --count MERGE_BASE...HEAD` must print `0` and then a number above `0`. If it prints anything else, do not start the review: find where the commits went first.
 
 **With a subagent tool:** dispatch the bundled `final-reviewer` on the most capable available model — the whole-branch review is a judgment task. Specify the model explicitly; an omitted model inherits the session's, which may not be the most capable. It is the `Model` argument of `invoke_subagent`: choose from the values your definition of the tool lists, spelled as it spells them. The most capable model is Gemini Neon (High), else Gemini Carbon (High), not `pro`; if your list has neither, use `inherit`. If it has no `Model` argument, the review runs on your session's model. Fill superpowers:requesting-code-review's [code-reviewer.md](../requesting-code-review/code-reviewer.md) for a whole-branch review: `{BASE_SHA}` is MERGE_BASE, `{HEAD_SHA}` is HEAD, `{PLAN_OR_REQUIREMENTS}` is the plan and spec paths, `{REVIEW_FOCUS}` is the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests do not exercise — the reviewer checks each deliberately), and `{RULINGS}` is every ledger line containing `Ruling:`, parked ones included, pasted in so it can weigh the calls you made; leave the Deferred Minors section out. Dispatch `invoke_subagent(Subagents: [{TypeName: "final-reviewer", Role: "Final whole-branch reviewer", Workspace: "inherit", Model: "<most capable>", Prompt: <filled template>}])`. If `final-reviewer` is rejected as unknown, dispatch it once more as `superpowers:final-reviewer`. If that is rejected too, read the plugin's [`agents/final-reviewer.md`](../../agents/final-reviewer.md) and dispatch the built-in `self` subagent with `Workspace: "inherit"` and that file's body, below its closing `---`, pasted ahead of the same filled template; write `Final review: self subagent (bundled agent unavailable)` to the ledger. If every dispatch fails, do the review below yourself and write `Final review: self-review (<what failed>)`. This is the one fresh context the whole run buys. Do not skip it, and do not replace it with your own read of the diff.
+
+In the same turn, dispatch the bundled `verifier` at its ladder rung
+(`Workspace: "inherit"`, `[ROLE: verifier]` envelope over
+MERGE_BASE...HEAD) to run the suite and `git status --porcelain`
+independently; sort its failures with the review findings in
+[references/final-fixes.md](references/final-fixes.md) and ledger
+`Final verify: verifier <STATUS> (<commands> → <result>)`. After the
+§7 fallback, run them yourself and ledger `Final verify: controller (verifier unavailable)`.
 
 **Without a subagent tool:** read the reviewer's instructions — the plugin's `agents/final-reviewer.md` and code-reviewer.md as filled for a whole-branch review — and perform that review yourself over `git diff MERGE_BASE..HEAD`, as a separate pass after the last task's ledger line. Write `Final review: self-review (no subagent tool)` to the ledger, and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 

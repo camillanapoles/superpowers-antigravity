@@ -1,5 +1,50 @@
 # Superpowers Release Notes
 
+## v7.1.0.3 (2026-12-28)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Multimodel routing unified onto the complete v7.1.0 main tree
+* Step-0 router adds auto, solo and subagents modes
+* Specialist agents cover architecture, planning, verification and skills audit
+* Tier 3 Best-of-N planning and dual code review
+* Verifier gate closes every executor run independently
+* Legacy quota and same spellings map onto current profiles
+* Missing-subagent fallback adapter covers registration, prefixed and self paths
+
+### Platform Notes
+
+* Flash twins serve only tools without a Model argument
+* Display-name ladder stays canonical; tier labels never name models
+* Undocumented hidden frontmatter key dropped from every agent
+
+---
+
+## v7.1.0.2 (2026-12-28)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Model selection gains economy, balanced, quality and custom profiles
+* Every dispatch site now chooses a model, never inherits silently
+* Analysts and scrubber accept a dispatch model on CLI
+* Executor references carry the full Neon to Hydrogen ladder
+* Profiles and exact per-role models can be named in chat
+* Validation checks every model claim against official docs
+* Forked/01 divergence audited; main tree confirmed as base
+
+### Platform Notes
+
+* CLI models are Neon, Carbon, Helium and Hydrogen by plan
+* Quota splits between Gemini and Claude model groups
+* Dispatch names differ from launch slugs in agy models
+* agy usage arrived in CLI 1.5.22, not 1.5.26
+
+---
+
 ## v7.1.0.1 (2026-12-22)
 
 A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.

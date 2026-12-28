@@ -21,7 +21,7 @@ From PowerShell, run `& "$env:ProgramFiles\Git\bin\bash.exe" tests/run-tests.sh`
 | `tests/skill-layout/test-no-dev-files-in-skills.sh` | gate | no skill directory ships files meant for developing the skill |
 | `tests/writing-skills/test-render-graphs.sh` | unit | `render-graphs.js`; the render assertions need Graphviz |
 | `tests/systematic-debugging/test-find-polluter.sh` | unit | `find-polluter.sh` |
-| `tests/antigravity/test-plugin-discovery.sh` | live | the working tree's 16 skills and every bundled agent listed by `agy` |
+| `tests/antigravity/test-plugin-discovery.sh` | live | the working tree's 18 skills and every bundled agent listed by `agy` |
 | `tests/antigravity/test-tool-roster.sh` | live | every baseline tool the skills name is in the CLI's tool list |
 | `tests/antigravity/test-bundled-dispatch.sh` | live | the bundled `final-reviewer` resolves |
 | `tests/antigravity/test-skill-triggering/run-all.sh` | live | natural prompts make the agent read the matching skill |

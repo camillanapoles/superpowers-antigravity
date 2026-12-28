@@ -2,10 +2,10 @@
 
 Two bundled agents take this template — no registration needed:
 - `code-reviewer` (`agents/code-reviewer.md`): one task's diff, or a small ad-hoc range.
-- `final-reviewer` (`agents/final-reviewer.md`, your session's model): a whole branch — an executor's final review, after a major feature, before merge.
+- `final-reviewer` (`agents/final-reviewer.md`, on the model chosen at dispatch): a whole branch — an executor's final review, after a major feature, before merge.
 
-Fill the template below and dispatch:
-`invoke_subagent(Subagents: [{TypeName: "<code-reviewer or final-reviewer>", Role: "<role for this task>", Prompt: <filled template>, Workspace: "inherit"}])`
+Fill the template below and dispatch, with `Model` resolved per superpowers:requesting-code-review's Model per review (never omitted):
+`invoke_subagent(Subagents: [{TypeName: "<code-reviewer or final-reviewer>", Role: "<role for this task>", Prompt: <filled template>, Workspace: "inherit", Model: "<REQUIRED: per Model Selection>"}])`
 
 If the bare TypeName is rejected, dispatch `superpowers:<name>`. If that is rejected too, read the agent file (`../../agents/<name>.md` from this file) and dispatch `TypeName: "self"` with its body ahead of the filled template.
 

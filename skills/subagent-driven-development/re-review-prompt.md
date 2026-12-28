@@ -7,6 +7,8 @@ Fill and dispatch:
 ## Dynamic Prompt Template
 
 ```
+[ROLE: re-reviewer]
+<SUBAGENT-STOP>
 You are re-reviewing Task <N>, fix round <R>.
 
 ## The Findings Under Verification

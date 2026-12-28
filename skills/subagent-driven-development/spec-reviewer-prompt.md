@@ -7,6 +7,8 @@ registration needed. Fill the template below and dispatch:
 ## Dynamic Prompt Template
 
 ```
+[ROLE: spec-reviewer]
+<SUBAGENT-STOP>
 Review spec compliance for Task {N}: {TASK_NAME}
 
 ## What Was Requested

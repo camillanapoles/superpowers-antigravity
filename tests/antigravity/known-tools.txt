@@ -44,3 +44,7 @@ subagent_info	not-a-tool	S6.9
 tool_calls	not-a-tool	S6.9
 truncated_fields	not-a-tool	S6.9
 write_file	not-a-tool	S6.9
+max_concurrent_inherit	not-a-tool	skills/subagent-driven-development/references/model-selection.md §2
+role_models	not-a-tool	skills/subagent-driven-development/references/model-selection.md §2
+default_mode	not-a-tool	skills/start-superpowers/SKILL.md
+default_profile	not-a-tool	skills/start-superpowers/SKILL.md

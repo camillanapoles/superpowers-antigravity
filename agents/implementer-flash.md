@@ -1,6 +1,6 @@
 ---
 name: implementer-flash
-description: Flash-tier implementer for transcription work - the task text already contains the complete code, or a single-file mechanical fix. Dispatch only from superpowers:subagent-driven-development's Model Selection, with the full task text; same job, rules and report format as implementer; not for review work.
+description: Legacy flash-tier implementer for transcription work - the task text already contains the complete code, or a single-file mechanical fix. The flash tier is a server-mapped label (CLI 1.6.2: Gemini Hydrogen at High), not a Gemini Flash model; dispatch only when invoke_subagent has no Model argument, from superpowers:subagent-driven-development's Model Selection, with the full task text; same job, rules and report format as implementer; not for review work.
 subagent: true
 mainAgent: false
 model: flash
@@ -17,6 +17,10 @@ tools:
   - run_command
   - manage_task
 ---
+
+<SUBAGENT-STOP>
+Leaf worker contract: Accept `[ROLE: implementer]` handoff envelopes (`GOAL`, `TASK`, `SCOPE`, `CONTEXT`, `CONSTRAINTS`, `VERIFICATION`, `SKILLS`). Execute directly as a leaf subagent. Never spawn subagents or load orchestrator routing skills.
+</SUBAGENT-STOP>
 
 ## Before You Begin
 

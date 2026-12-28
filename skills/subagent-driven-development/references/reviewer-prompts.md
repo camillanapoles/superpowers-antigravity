@@ -18,6 +18,7 @@ final whole-branch review. When you fill a reviewer template:
   Copy the binding requirements verbatim from the plan's Global Constraints
   section or the spec: exact values, exact formats, and the stated
   relationships between components.
+- In a Tier 3 dual review, slice the focus explicitly (lead: architecture/contracts/blast radius; secondary: security/errors/tests), give both reviewers the same checked range, and de-duplicate their findings yourself before the fix loop — two reviewers reporting the same defect is one finding.
 - A dispatch prompt describes one task, not the session's history. Do not
   paste accumulated prior-task summaries ("state after Tasks 1-3") into
   later dispatches. A fresh subagent needs its task, the interfaces it

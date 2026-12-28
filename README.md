@@ -277,7 +277,7 @@ Inside an `agy` session, `/plugin install <local-path>` does the same as `agy pl
 ### ✅ Verify Installation
 
 1. **Check the product's own view** (no model turn):
-   - **2.0 app:** Settings > Customizations lists superpowers under Plugins and its 16 skills under Skills.
+   - **2.0 app:** Settings > Customizations lists superpowers under Plugins and its 18 skills under Skills.
    - **IDE:** the … menu in the agent side panel > Customizations lists superpowers among the active plugin components, with its skills.
    - **CLI:** `agy plugin list` shows superpowers and its components; `agy -p "/skills" --output-format json` lists the skills without starting an agent turn.
 2. **Slash command:** type `/using-superpowers` in the 2.0 app or `/superpowers:using-superpowers` in the CLI. The bootstrap loads for the session.
@@ -325,6 +325,8 @@ The always-loaded footprint is a single ~55-line bootstrap; individual skills ar
 |-------|---------|
 | **writing-skills** | Create new skills following best practices |
 | **using-superpowers** | Introduction to the skills system |
+| **start-superpowers** | Switch orchestration mode (auto, solo, subagents) and model-routing profile (economy, balanced, quality, custom) for the session; persisted only on request |
+| **start-superpowers-multimodel** | Strict delegated multimodel mode: every mutation goes to a subagent at its ladder rung, legacy `quota` profile resolved to economy |
 
 ### Bundled agents
 
@@ -339,8 +341,39 @@ The always-loaded footprint is a single ~55-line bootstrap; individual skills ar
 | `final-reviewer` | inherit | Read-only: reviews the whole branch before merge, for both executors |
 | `session-analyst` | inherit | Read-only: analyses session transcripts for diagnosing-superpowers |
 | `bundle-scrubber` | inherit | Redacts an exported diagnosis bundle for diagnosing-superpowers |
+| `architect` | inherit | Read-only: maps cross-package boundaries and blast radius before Tier 3 planning or large refactors |
+| `codesigner` | inherit | Adversarial design critic: audits a converged design against live repo symbols and writes the handoff a drafter turns into a spec |
+| `planner` | inherit | Decomposes an approved spec into bite-sized TDD tasks with exact file ownership (Tier 2 single plan, Tier 3 Best-of-N candidates) |
+| `designdoc-drafter` | inherit | Turns a codesigner handoff into a grounded design spec and runs the spec self-review |
+| `verifier` | inherit | Read-only: independently runs the suite and git hygiene checks before a branch or plan is called done |
+| `research-flash` | flash | Read-only codebase and web research shard for tools without a `Model` argument |
+| `skills-implementer` | inherit | Authors and updates skills with their structural tests, under writing-skills |
+| `skills-devils-advocate` | inherit | Read-only: adversarially audits skills for description leaks, loopholes, tool-purity breaks and platform inaccuracies |
+| `superpowers-multimodel` | inherit | Main-agent orchestrator for strict multimodel delegation (never dispatched as a subagent) |
+| `spec-reviewer-flash` | flash | The spec reviewer, for tools without a `Model` argument |
+| `code-reviewer-flash` | flash | The code reviewer, for tools without a `Model` argument |
+| `re-reviewer-flash` | flash | The re-reviewer, for tools without a `Model` argument |
+| `planner-flash` | flash | The planner, for tools without a `Model` argument |
+| `verifier-flash` | flash | The verifier, for tools without a `Model` argument |
+| `designdoc-drafter-flash` | flash | The designdoc drafter, for tools without a `Model` argument |
 
-The tier is the default. As in upstream, the agent picks a model for every subagent it dispatches: a cheap one for simple, fully specified tasks, a standard one for work across several files, and the most capable for design tasks and the final review. The most capable is Gemini Neon (High), or Gemini Carbon (High) without Neon; if neither is offered, it is your session's model. Named models depend on your session: with CLI 1.6.2 or later, a Gemini session on a personal Google account offers every Gemini model you have. You can name a model for any role in chat, such as "use Gemini Carbon (High) for the final review". `implementer-flash` and `implementer-pro` are for products where a dispatch can't choose a model. Antigravity sets which models `flash` and `pro` run and can change them without a release: on CLI 1.6.2 `flash` ran Gemini Hydrogen at High thinking and `pro` Gemini Helium at Extra High. Your plan may map them differently.
+The tier is the default. As in upstream, the agent picks a model for every subagent it dispatches: a cheap one for simple, fully specified tasks, a standard one for work across several files, and the most capable for design tasks and the final review. The most capable is Gemini Neon (High), or Gemini Carbon (High) without Neon; if neither is offered, it is your session's model. Named models depend on your session: with CLI 1.6.2 or later, a Gemini session on a personal Google account offers every Gemini model you have. You can name a model for any role in chat, such as "use Gemini Carbon (High) for the final review", or pick a profile for the whole run — economy, balanced (the default), quality, or custom per-role models. Every dispatch site follows the same ladder: implementers and reviewers in both executors, parallel investigation agents, ad-hoc code reviews, the brainstorming builder check, and the diagnosing analysts and scrubber, which ship without a frontmatter model so a dispatch can choose theirs too. `implementer-flash`, `implementer-pro` and the other `*-flash` twins are fallbacks for products where a dispatch can't choose a model: their frontmatter pins the tier, so a dispatch `Model` would be ignored on them — use the primary agent with an explicit `Model` whenever the tool offers one. The multimodel bridge carries over from the yottabit42 fork: Step-0 routing in `using-superpowers`, the `start-superpowers` mode/profile switch (legacy `quota` resolves to economy, `same` to custom session parity), Tier 2/Tier 3 planner delegation with Best-of-N synthesis, the Tier 3 dual code review, the verifier gate, and the missing-subagent fallback adapter — all mapped onto the display-name ladder above, never onto stale Flash/Pro model names. Antigravity sets which models `flash` and `pro` run and can change them without a release: on CLI 1.6.2 `flash` ran Gemini Hydrogen at High thinking and `pro` Gemini Helium at Extra High. Your account may map them differently; neither word names a model in the current picker — they are tier labels (the documented frontmatter values are still `inherit`, `flash` and `pro`) whose targets Antigravity sets server-side.
+
+### Choosing models in the CLI terminal
+
+The terminal (`agy`) is where the subscription is spent and where you can see it. Two spellings matter: a dispatch `Model` is the display name your tool definition lists (Gemini Hydrogen (Medium)), while launching a session takes the slug `agy models` prints for your account (gemini-4-hydrogen-medium).
+
+| Command | What it does |
+|---------|--------------|
+| `agy models` | Lists the model slugs your account and plan can use |
+| `agy usage --json` | Remaining quota per model group, five-hour and weekly (CLI 1.5.22+; not on API-key sign-in) |
+| `agy --model <slug> -p "<prompt>"` | Starts a headless session on that model |
+| `/model`, `/effort` | Switch session model and thinking level interactively |
+| `/usage` (alias `/quota`), `/agents` | Quota panel; each subagent's model |
+
+Current families, by plan: Gemini Neon and Gemini Carbon (paid Pro, Ultra, Enterprise; never Free or Plus), and Gemini Helium and Gemini Hydrogen (every plan; Helium is the default on Free, Plus and standard Pro trials). Orchestrator is a main-session planner-plus-executor choice, never a subagent model. Gemini Argon, the Gemini 3.x Flash models and Gemini 3.1 Pro remain only in the Enterprise catalog, and GPT-OSS-120b and the Claude 4.6 models are gone from the official table — on a personal account their slugs fail with "not recognized as a known model" (headless mode exits 1 on an unknown `--model` instead of falling back).
+
+Quota is two shared groups — Gemini models in one, Claude and GPT models in the other — each with a five-hour and a weekly bucket; limits follow the amount of work per prompt, and costlier models drain more on the same prompt. Executors read `agy usage --json` once before a long plan when they can, and step dispatch effort down (ledgered as a ruling, floor Low) when the Gemini bucket runs low instead of silently inheriting the session model. For inline execution and diagnosing there is no per-task dispatch to tune: the session model is the spend, so launch it on purpose, for example `agy --model gemini-4-hydrogen-medium` for balanced inline work and a Neon slug only where your subscription includes it. One long warm session also spends less than many cold `agy -p` launches: each fresh process starts with a cold prompt cache (the official streaming example shows `cache_read_tokens` going from 0 on turn 1 to 30,214 on turn 2 of one session).
 
 ## 🧭 Philosophy
 

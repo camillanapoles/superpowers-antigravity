@@ -186,8 +186,13 @@ beats a question.
 **Do recon.** Once you have a bit of grounding and looking further
 would help, go look: deeper into their codebase or project, their own
 files and data, or the web. Say what you looked for and what you found.
-In a large codebase, a `TypeName: "research"` subagent can look while
-you keep talking (2.0 and the CLI); otherwise look yourself.
+In a large codebase, sharded `TypeName: "research"` subagents can
+look while you keep talking (2.0 and the CLI) — one shard per slice,
+at most 10 files or 150 KB each, every dispatch carrying an explicit
+`Model` from Model Selection (`research-flash` only when the tool has
+no `Model` argument). When cross-package boundaries or blast radius
+are the unclear part, dispatch one `architect` instead and keep
+talking. Otherwise look yourself.
 
 **Lay out the approaches.** Once you understand what they want, and
 before you write anything up, put the ways of building it in a message
@@ -285,9 +290,27 @@ so nothing else already staged goes in with it:
 Otherwise, pick a sensible place and say where. Your human partner's
 preferences override both.
 
+**Delegated drafting** (project-size or architectural work, when a
+subagent tool is available and mode is not `solo`): after your
+partner has picked the approach, dispatch one `codesigner` at the
+architect rung to audit the agreed design against live repository
+symbols and write `.superpowers/designs/<slug>-handoff.md` (create
+`<repo-root>/.superpowers/.gitignore` containing `*` first), then one
+`designdoc-drafter` at its ladder rung to draft the spec at the path
+above from that handoff plus the decisions and approaches from this
+conversation, which you paste into its prompt. You stay responsible
+for the document: read the draft, fold in the codesigner's
+corrections, and run the builder check below before handing it over.
+A small change's short doc stays yours to write inline, and with no
+subagent tool or in `solo` mode you write the full doc inline too.
+
 **Builder check** (for a project): dispatch a fresh subagent
-(`invoke_subagent`, `TypeName: "self"`, `Workspace: "inherit"`) with the
-prompt in `builder-check-prompt.md` in this directory. When you tell your human
+(`invoke_subagent`, `TypeName: "self"`, `Workspace: "inherit"`, `Model`
+Gemini Hydrogen (Medium) where your tool lists it) with the
+prompt in `builder-check-prompt.md` in this directory. The check is a
+standard-tier read, so name the model instead of inheriting this
+session's; only a design whose risks turn on deep domain judgment
+takes a stronger one. When you tell your human
 partner you're writing it up, say a reviewer will read it first and you
 may come back once with a few questions. Don't hand over the document
 until the check is back. Sort what the builder asks into three piles:

@@ -19,13 +19,14 @@ FAILURES=0
 # The policy. Later tasks extend these arrays in the same form. VARIANTS (the tier
 # variants of the implementer, spec D5 fallback) are v=base pairs; check_5_implementer and check_7a read them.
 POLICY_KEYS=(name description subagent mainAgent model tools)
-NO_MODEL=(implementer spec-reviewer code-reviewer re-reviewer final-reviewer)
+NO_MODEL=(implementer spec-reviewer code-reviewer re-reviewer final-reviewer session-analyst bundle-scrubber architect codesigner designdoc-drafter planner verifier skills-implementer skills-devils-advocate superpowers-multimodel)
 WRITE_AGENTS=(implementer bundle-scrubber)  # bundle-scrubber: rewrites files inside BUNDLE (S3.6)
 WRITE_AGENTS+=(implementer-flash implementer-pro)  # tier variants of implementer (S3.4)
+WRITE_AGENTS+=(codesigner designdoc-drafter designdoc-drafter-flash planner planner-flash skills-implementer)
 DISPATCH_AGENTS=()
-VARIANTS=(implementer-flash=implementer implementer-pro=implementer)
+VARIANTS=(implementer-flash=implementer implementer-pro=implementer spec-reviewer-flash=spec-reviewer code-reviewer-flash=code-reviewer re-reviewer-flash=re-reviewer planner-flash=planner verifier-flash=verifier designdoc-drafter-flash=designdoc-drafter)
 # The read-only class (S3.2): agents whose body must state that the review is read-only.
-READONLY_AGENTS=(spec-reviewer code-reviewer re-reviewer final-reviewer session-analyst)
+READONLY_AGENTS=(spec-reviewer code-reviewer re-reviewer final-reviewer session-analyst architect research-flash verifier verifier-flash skills-devils-advocate)
 
 # Negative fixtures, one per entry: label|file|kind|arg|expected reason.
 # `file` is a bare name, resolved against agents/, or a path containing `/`, resolved
@@ -45,7 +46,7 @@ NEGATIVE_FIXTURES=(
   "model line on a choosable agent|spec-reviewer.md|key|model: inherit|must not set model:"
   "scrubber shell|bundle-scrubber.md|tool|run_command|bundle-scrubber.md: must not list run_command (S3.6)"
   "changed variant byte|implementer-pro.md|byte|x|differs from implementer.md beyond name/description/model/hidden (7a)"
-  "README tier drift|session-analyst.md|set|model: pro|README Bundled agents table"
+  "README tier drift|implementer-flash.md|set|model: pro|README Bundled agents table"
 )
 
 fail() { echo "  [FAIL] $1"; FAILURES=$((FAILURES + 1)); }
@@ -317,6 +318,14 @@ check_3_keys() {
 check_4_tools() {
   local f="$1" base="${1##*/}" tool
   fm_load "$f"
+  if [ "$base" = superpowers-multimodel.md ]; then
+    if [ "${#FM_TOOLS[@]}" -eq 0 ]; then
+      pass "$base: main agent omits tools, so the platform default roster applies"
+    else
+      fail "$base: main agent must omit tools (platform default roster)"
+    fi
+    return 0
+  fi
   if [ "${#FM_TOOLS[@]}" -eq 0 ]; then
     fail "$base: tools list is empty or missing"
     return 0
@@ -356,6 +365,18 @@ check_5_roles() {
 check_6_flags() {
   local f="$1" base="${1##*/}" bad=0
   fm_load "$f"
+  if [ "$base" = superpowers-multimodel.md ]; then
+    if ! in_list "subagent: false" ${FM_LINES[@]+"${FM_LINES[@]}"}; then
+      fail "$base: subagent must be false for the selectable main agent"
+      bad=1
+    fi
+    if ! in_list "mainAgent: true" ${FM_LINES[@]+"${FM_LINES[@]}"}; then
+      fail "$base: mainAgent must be true for superpowers-multimodel"
+      bad=1
+    fi
+    if [ "$bad" -eq 0 ]; then pass "$base: mainAgent true, subagent false (selectable orchestrator)"; fi
+    return 0
+  fi
   if ! in_list "subagent: true" ${FM_LINES[@]+"${FM_LINES[@]}"}; then
     fail "$base: subagent must be true"
     bad=1
@@ -402,13 +423,14 @@ check_5_readonly() {
   return 0
 }
 
-# 5. Implementer family: implementer and every VARIANTS key whose file exists list
-# manage_task (the status and kill of a long run) and do not list schedule. A missing
-# variant file is not reported here; the roster check for variants owns that failure.
+# 5. Implementer family: implementer and its two tier variants list manage_task
+# (the status and kill of a long run) and do not list schedule. Other VARIANTS
+# pairs mirror their primaries (7a) but are not implementers. A missing file is
+# not reported here; the roster check for variants owns that failure.
 # Reads FM_TOOLS after fm_load, which is what tools_of prints, without the fork.
 check_5_implementer() {
   local root="$1" name file bad
-  for name in implementer ${VARIANTS[@]+"${VARIANTS[@]%%=*}"}; do
+  for name in implementer implementer-flash implementer-pro; do
     file="$root/agents/$name.md"
     [ -f "$file" ] || continue
     fm_load "$file"

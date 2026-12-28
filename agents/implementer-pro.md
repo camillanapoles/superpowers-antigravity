@@ -1,6 +1,6 @@
 ---
 name: implementer-pro
-description: Pro-tier implementer for escalation and design tasks in a session that runs below the Pro tier. Dispatch only from superpowers:subagent-driven-development's Model Selection, with the full task text; same job, rules and report format as implementer; not for review work.
+description: Legacy pro-tier implementer for escalation and design tasks in a session that runs below the top tier. The pro tier is a server-mapped label (CLI 1.6.2: Gemini Helium at Extra High), not a Gemini Pro model, and its mapping is not this plugin's to set; dispatch only when invoke_subagent has no Model argument, from superpowers:subagent-driven-development's Model Selection, with the full task text; same job, rules and report format as implementer; not for review work.
 subagent: true
 mainAgent: false
 model: pro
@@ -17,6 +17,10 @@ tools:
   - run_command
   - manage_task
 ---
+
+<SUBAGENT-STOP>
+Leaf worker contract: Accept `[ROLE: implementer]` handoff envelopes (`GOAL`, `TASK`, `SCOPE`, `CONTEXT`, `CONSTRAINTS`, `VERIFICATION`, `SKILLS`). Execute directly as a leaf subagent. Never spawn subagents or load orchestrator routing skills.
+</SUBAGENT-STOP>
 
 ## Before You Begin
 

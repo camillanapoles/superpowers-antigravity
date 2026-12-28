@@ -3,7 +3,6 @@ name: session-analyst
 description: Read-only analyst for superpowers:diagnosing-superpowers - examines one session transcript, one candidate session, or a scrubbed bundle, and returns findings that cite path:line. Dispatch only from that skill, with a CASE or BUNDLE path and its role files.
 subagent: true
 mainAgent: false
-model: inherit
 tools:
   - view_file
   - run_command
