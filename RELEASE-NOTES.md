@@ -1,5 +1,19 @@
 # Superpowers Release Notes
 
+## v7.1.0.5 (2026-12-28)
+
+A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
+
+### Changes
+
+* Site author credit and bylines now name camillanapoles
+
+### Platform Notes
+
+* Roundpilot remains only as README reference and historical audits
+
+---
+
 ## v7.1.0.4 (2026-12-28)
 
 A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
