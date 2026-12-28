@@ -11,12 +11,14 @@ A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
 * Analysts and scrubber accept a dispatch model on CLI
 * Executor references carry the full Neon to Hydrogen ladder
 * Profiles and exact per-role models can be named in chat
+* Validation checks every model claim against official docs
 
 ### Platform Notes
 
 * CLI models are Neon, Carbon, Helium and Hydrogen by plan
 * Quota splits between Gemini and Claude model groups
 * Dispatch names differ from launch slugs in agy models
+* agy usage arrived in CLI 1.5.22, not 1.5.26
 
 ---
 

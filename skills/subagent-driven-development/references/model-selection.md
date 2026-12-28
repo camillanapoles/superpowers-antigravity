@@ -14,7 +14,7 @@ family is the only family listed.
 
 In the CLI terminal the partner can also see the session slugs their
 account can use with `agy models`, and each model group's remaining
-quota with `agy usage --json` (that command needs CLI 1.5.26 or later
+quota with `agy usage --json` (that command needs CLI 1.5.22 or later
 and is unavailable on API-key sign-in). The two spellings differ: a
 dispatch `Model` is a display name as the tool lists it (for example
 Gemini Hydrogen (Medium)), while `agy --model` at launch takes a slug
@@ -32,9 +32,12 @@ on Free, Plus and standard Pro-trial accounts. Orchestrator is a
 main-agent planner-plus-executor choice, not a subagent tier: never
 dispatch a subagent to it.
 
-Retired names are not current models, whatever an old session stored:
-Gemini 3.8 Flash and the other Gemini 3.x Flash models, Gemini 4 Argon,
-GPT-OSS-120b and the Claude 4.6 models left the picker on 2026-11-30.
+Names absent from personal-plan pickers are not personal models,
+whatever an old session stored: Gemini 4 Argon, the Gemini 3.x Flash
+models and Gemini 3.1 Pro remain only in the Enterprise catalog, so a
+personal account's slug for them fails as unknown, while an Enterprise
+tool list may still spell them. GPT-OSS-120b and the Claude 4.6 models
+no longer appear in the official model table at all.
 The tier words `flash` and `pro` are not model names either: they are a
 server-supplied map stored beside the tool definition, and it changes
 without a plugin release (observed: both tiers ran Gemini 3.8 Flash in
@@ -108,7 +111,9 @@ brand the list does not spell.
 
 ## 5. Quota guard (the subscription, not an invoice)
 
-Quota is spent in proportion to token cost, shared inside two groups:
+Quota drains with the work a prompt does, and costlier models drain
+more on the same prompt (observed: Claude Opus at twice Claude
+Sonnet's rate). It is shared inside two groups:
 the Gemini group (Neon, Carbon, Helium, Hydrogen, Orchestrator) and
 the Claude and GPT group. Each group has a five-hour bucket and a
 weekly bucket. Before a long plan, when a terminal is available, read

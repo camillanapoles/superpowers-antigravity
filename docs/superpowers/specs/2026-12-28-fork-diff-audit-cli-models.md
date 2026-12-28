@@ -42,17 +42,19 @@ Os gaps estavam fora do SDD e na nomenclatura:
 | G2 | Diagnosing proibia modelo por dispatch e os agentes travavam `model: inherit` (que **ignora** o `Model` do dispatch — CLI 1.6.2, run 11 da §3.10) | `references/session-discovery.md`: "Set no per-dispatch `Model`"; `agents/session-analyst.md`, `bundle-scrubber.md`: `model: inherit` |
 | G3 | Code-review avulso sem modelo no template | `skills/requesting-code-review/code-reviewer.md`: dispatch sem `Model`; `final-reviewer` descrito como "your session's model" |
 | G4 | Builder-check do brainstorming sem modelo | `skills/brainstorming/builder-check-prompt.md`: `self` sem `Model` |
-| G5 | `flash`/`pro` viraram nomes enganosos: o mapa é server-supplied e mudou 3× (3.8 Flash → Hydrogen → Hydrogen High/Helium XHigh); não existe mais modelo "Flash" no picker | §3.10 da referência de plataforma, runs 5–12; `agents/implementer-flash.md`/`implementer-pro.md` sem essa ressalva |
+| G5 | `flash`/`pro` viraram nomes enganosos: o mapa é server-supplied e mudou 3× (3.8 Flash → Hydrogen → Hydrogen High/Helium XHigh); nenhum modelo "Flash" está no picker pessoal (seguem só no catálogo Enterprise) | §3.10 da referência de plataforma, runs 5–12; `agents/implementer-flash.md`/`implementer-pro.md` sem essa ressalva |
 | G6 | Sem dimensão de **effort** (Low/Medium/High/XHigh) nem perfis: "cheap/standard/most capable" era julgamento livre do agente — e a sonda mostrou que agente livre **não ranqueia** modelos (mandou final-review para `pro` até nomearem os modelos) | §3.10, "final-review model tests" de 2026-12-22 |
 | G7 | Sem leitura de quota da assinatura: nenhum skill lia `agy usage --json` nem tentava preservar bucket | busca por `usage`/`quota` em `skills/`: zero ocorrências |
 | G8 | Execução inline e diagnóstico rodam na sessão inteira, mas nada dizia para lançar a sessão no modelo certo (o único lever nesses caminhos) | `skills/executing-plans`: só a menção genérica a "mid-tier session model" |
 
 ## 3. Base atualizada — modelos do CLI em dezembro/2026
 
-Sua leitura está correta: **a família Flash saiu do picker** (Gemini 3.8
-Flash e demais 3.x aposentados em 2026-11-30; Argon aposentado para
-Carbon em 2026-12-15; GPT-OSS-120b fora; Claude 4.6 fora). O lineup
-atual, por plano (página oficial de modelos, checada 2026-12-27):
+Sua leitura está correta **para planos pessoais**: a família Flash
+saiu do picker pessoal (Gemini 4 Argon, Gemini 3.x Flash e Gemini 3.1
+Pro permanecem **só no catálogo Enterprise** na tabela oficial;
+GPT-OSS-120b e Claude 4.6 sumiram da tabela). A validação contra a
+doc oficial está em `2026-12-28-cli-model-validation.md`. O lineup
+atual, por plano (página oficial de modelos, checada 2026-12-28):
 
 | Modelo | Slugs (`agy models` / `agy --model`) | Thinking | Planos |
 |---|---|---|---|
@@ -65,21 +67,30 @@ atual, por plano (página oficial de modelos, checada 2026-12-27):
 
 Fatos de CLI que mudam a seleção (referência de plataforma §3.10):
 
-- **Dispatch ≠ launch**: no CLI 1.6.2 o `Model` do `invoke_subagent` é
-  o *display name* da lista da tool (ex.: `Gemini Neon (Low)`),
-  oferecido "only if explicitly requested by the user" em sessão Gemini
-  de conta pessoal; `agy --model` usa o slug. Um nome ao outro falha.
-- **Tiers server-mapped**: `flash`/`pro` no frontmatter rodaram, sob
+- **Dispatch ≠ launch**: o release notes oficial do CLI 1.6.2
+  (repo `google-antigravity/antigravity-cli`) adicionou "support for
+  subagents to run on any Gemini model enabled in your model picker …
+  when the main conversation uses a Gemini model on a personal Google
+  Account"; a grafia como *display name* da lista da tool (ex.:
+  `Gemini Neon (Low)`, "only if explicitly requested by the user") é
+  observação do mantenedor (run 11), enquanto `agy --model` usa o slug
+  (doc oficial de headless). Um nome ao outro falha.
+- **Tiers server-mapped [MO]**: `flash`/`pro` no frontmatter rodaram, sob
   pai Neon no 1.6.2, Hydrogen High e **Helium Extra High** — ou seja,
   `pro` já não é "um degrau acima", pode ser o effort mais caro. Sob
-  pai Claude, a tool lista só os três tiers.
+  pai Claude, a tool lista só os três tiers. A doc oficial só nomeia
+  os tiers (`inherit`/`flash`/`pro`, default `inherit`).
 - **Quota em dois grupos** (Gemini × Claude/GPT), cada um com bucket de
-  5h + semanal, gasto proporcional ao custo do token (Opus mediu 2× o
-  Sonnet no mesmo prompt). `agy usage --json` (CLI ≥1.5.26, exceto
-  sign-in por API key) expõe fração restante e reset por bucket.
-- **Headless frio gasta mais**: cada `agy -p` novo repaga o contexto de
-  setup sem cache (2,5–7,2× medidos); sessão única e quente (`agy
-  --model …` interativa) é o modo econômico para planos longos.
+  5h + semanal; a doc de planos diz que os limites acompanham a
+  quantidade de trabalho por prompt, e medição do mantenedor viu Opus
+  a 2× o Sonnet no mesmo prompt. `agy usage --json` (adicionado na
+  **1.5.22**, release notes oficial; exceto sign-in por API key) expõe
+  fração restante e reset por bucket.
+- **Headless frio gasta mais**: cada `agy -p` novo começa com cache
+  frio (exemplo oficial em streaming: `cache_read_tokens` 0 no turno 1
+  → 30.214 no turno 2 da mesma sessão); o multiplicador 2,5–7,2× é
+  medição de usuário em fórum, não doc de produto. Sessão única e
+  quente é o modo econômico para planos longos.
 
 ## 4. O que foi implementado neste branch (v7.1.0.2)
 
@@ -99,7 +110,7 @@ natural na mensagem de lançamento.
 | `skills/brainstorming/SKILL.md` + `builder-check-prompt.md` | Builder-check com `Model` Hydrogen (Medium) — fecha G4 |
 | `agents/session-analyst.md`, `agents/bundle-scrubber.md` | Sem linha `model:` (política `NO_MODEL` no teste): o `Model` do dispatch volta a valer no CLI 1.6.2 — hoje eram os únicos bundled travados em `inherit` |
 | `agents/implementer-flash.md`, `implementer-pro.md`, `final-reviewer.md` | Descrições honestas: tiers legados server-mapped (Hydrogen High / Helium XHigh), só quando não há `Model` no dispatch — fecha G5 |
-| `README.md` (§ Bundled agents + § Choosing models in the CLI terminal), `RELEASE-NOTES.md` (v7.1.0.2), referência de plataforma §3.10 | Documentação: tabela plano × modelo, comandos `agy models/usage/--model`, grupos de quota, nomes aposentados |
+| `README.md` (§ Bundled agents + § Choosing models in the CLI terminal), `RELEASE-NOTES.md` (v7.1.0.2), referência de plataforma §3.10 | Documentação: tabela plano × modelo, comandos `agy models/usage/--model`, grupos de quota, catálogo Enterprise |
 | `tests/antigravity/test-execution-skills.sh` (E19), `test-agent-frontmatter.sh` (`NO_MODEL`) | Gate: cópias idênticas da referência, todo dispatch site com `Model`, nenhum `model:` em agente escolhível |
 
 ## 5. Como usar no terminal
