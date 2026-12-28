@@ -59,7 +59,7 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainer, @roundpilot. Open an issue titled
+reported to the project maintainer, @camillanapoles. Open an issue titled
 "Code of Conduct: private contact requested" without describing the incident,
 and the maintainer will reply with a private channel. You can also use
 GitHub's "Report content" option on the comment, issue or pull request

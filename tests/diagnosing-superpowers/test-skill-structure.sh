@@ -175,10 +175,10 @@ fi
 
 # --- issues go to this fork (fork) ----------------------------------------
 issues_md="$SKILL_DIR/references/github-issues.md"
-if grep -qF 'roundpilot/superpowers-antigravity' "$issues_md" 2>/dev/null && ! grep -qF 'obra/superpowers' "$issues_md"; then
-  pass "github-issues.md targets roundpilot/superpowers-antigravity, not obra/superpowers"
+if grep -qF 'camillanapoles/superpowers-antigravity' "$issues_md" 2>/dev/null && ! grep -qF 'obra/superpowers' "$issues_md"; then
+  pass "github-issues.md targets camillanapoles/superpowers-antigravity, not obra/superpowers"
 else
-  fail "github-issues.md targets roundpilot/superpowers-antigravity, not obra/superpowers"
+  fail "github-issues.md targets camillanapoles/superpowers-antigravity, not obra/superpowers"
 fi
 
 # --- "the user" never appears in skill prose -----------------------------
