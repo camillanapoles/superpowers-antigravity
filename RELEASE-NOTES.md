@@ -12,6 +12,7 @@ A fork hotfix on upstream v7.1.0. The manifest version stays 7.1.0.
 * Executor references carry the full Neon to Hydrogen ladder
 * Profiles and exact per-role models can be named in chat
 * Validation checks every model claim against official docs
+* Forked/01 divergence audited; main tree confirmed as base
 
 ### Platform Notes
 

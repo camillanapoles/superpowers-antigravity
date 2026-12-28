@@ -5,7 +5,11 @@ Data: 2026-12-28. Fork auditado: `camillanapoles/superpowers-antigravity`
 (v7.1.0.1, 2026-12-22). Original: `obra/superpowers` v7.1.0 (tag `c14dfd8`,
 `main` em `522986d`). Nesta cópia local `main` == HEAD (commit único
 grafted), então o diff real é contra o upstream `obra/superpowers`, não
-contra a branch local.
+contra a branch local. Atualização posterior, mesmo dia: a comparação
+`forked/init` × `main` × `forked/01` e a decisão de base estão em
+`2026-12-28-forked-init-vs-main-interop.md` (`forked/init` ≡ `main` ≡
+`roundpilot/main` em `b823d0e`; a divergência real é a linha antiga
+`forked/01`/`02`, preservada sem merge).
 
 ## 1. Qual é o diff (fork × original)
 
