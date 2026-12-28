@@ -8,8 +8,8 @@ description: Use when a superpowers session went wrong and your human partner wa
 ## Overview
 
 Pin down with your human partner what went wrong in a session, read the
-transcripts on disk, and report what happened with evidence. You report;
-you do not diagnose superpowers. Whoever triages the bundle or the issue
+transcripts on disk, and report with evidence. You report;
+you do not diagnose superpowers. Whoever triages it
 decides whether superpowers changes.
 
 **Core principle:** Every finding cites `path:line`. No citation, no
@@ -21,26 +21,28 @@ never from memory.
 Track each step in a task.md artifact. Steps 5–7 run only on their stated condition.
 
 1. **Problem intake.** Ask one question at a time until you can write a
-   statement naming the session(s), the turn range if known, what your
+   statement naming the session(s), turn range if known, what your
    partner expected, what happened, and the observable they care about
    (wall-clock, tokens, repeated actions, one specific action). "It took
    too long" is a complaint, not a problem statement. Note whether the
    goal is a superpowers bug report.
 2. **Locate.** Resolve each session to verified absolute filesystem paths using
-   `references/session-discovery.md`. Confirm a past session by quoting its
-   first prompt and timestamp, and list every candidate you rejected with the
-   reason, or "none". Enumerate subagent transcripts. Create
+   `references/session-discovery.md`. Confirm past sessions by quoting first
+   prompt and timestamp; list rejected candidates with reasons, or "none".
+   Enumerate subagent transcripts. Create
    `~/.superpowers/diagnosing-superpowers/<session-id>/`, tell your
    partner the path, and fill `templates/case.md` there, following its
    provenance rules for environment and skill observations.
-3. **Triage.** Read the region around the reported problem yourself. Then
-   dispatch one `session-analyst` per dimension in one `invoke_subagent` call, each given the
-   case file path, `prompts/analyst-common.md`, and one dimension file from
-   `prompts/`: `skill-timeline.md`,
+3. **Triage.** Read the problem region yourself. Then dispatch one
+   `session-analyst` per dimension in a single `invoke_subagent` call, each with the
+   case path, `prompts/analyst-common.md`, and one dimension file:
+   `skill-timeline.md`,
    `plan-adherence.md`, `repeated-work.md`, `stumbles.md`,
    `quality-evidence.md`, `request-conflicts.md`, `cost-and-time.md`.
-   Split a dimension by turn range when the transcript is long. Discard
-   any returned finding without `path:line`.
+   Split by turn range if the transcript is long; discard findings
+   without `path:line`. Give each an explicit `Model` (Gemini Hydrogen
+   (Medium); ladder in session-discovery) so seven analysts never
+   inherit this session's model seven times over.
 4. **Report.** Fill every section of `templates/report.md` in order, write
    it to the case workspace, show it, and give the path. Check what cited content
    actually proves and preserve the supporting case; a symlink alias is not a
@@ -50,25 +52,26 @@ Track each step in a task.md artifact. Steps 5–7 run only on their stated cond
    `references/github-issues.md`; show matches and suggest commenting on
    the closest, or fill `templates/issue.md`. Scrub any draft per
    `references/redaction-policy.md` before writing it to the case
-   workspace, show the exact text, and post only after approval. `gh`
+   workspace, show exact text; post only after approval. `gh`
    cannot attach files; if a bundle exists, give your partner its path to
    attach in the browser.
 6. **Export** — only when your partner asks for a bundle; never build one
    unprompted. If the intake goal was a bug report, say once that a
    scrubbed bundle is available on request, then wait. Ask the redaction
-   level (`ask_question`), stating what each includes: skeleton (no tool-result bodies),
+   level (`ask_question`), stating each: skeleton (no tool-result bodies),
    evidence (bodies only for cited events), full. Build the bundle per
-   `templates/bundle-README.md`, dispatch `prompts/scrub.md` to `bundle-scrubber`, then
-   `prompts/scrub-audit.md`, repeating both until the audit returns CLEAN.
+   `templates/bundle-README.md`, dispatch `prompts/scrub.md` to `bundle-scrubber`
+   (Model Gemini Hydrogen (Low)), then `prompts/scrub-audit.md` at the
+   step 3 model, repeating both until the audit returns CLEAN.
    Complete the bundle template's evidence check and reconciliation before
-   showing the final scrub log, file list, and privacy and evidence outcomes.
+   showing the scrub log, file list, and privacy/evidence outcomes.
    Archive (`zip -r` or `tar -czf`) only after approval. With the archive
-   path, state what it contains, point at the scrub log for replacements, and
-   say scrubbing can miss things: they must review every file before sharing.
+   path, state its contents, point to the scrub log for replacements, and
+   warn that scrubbing can miss things: review every file before sharing.
 7. **Similar sessions** — when asked. Turn confirmed findings into a
-   signature, list candidates by mtime and size per `references/session-discovery.md`, find marker line numbers,
-   dispatch `prompts/similar-session.md` per candidate in parallel, and
-   append report §9.
+   signature, list candidates by mtime and size per `references/session-discovery.md`, find markers,
+   dispatch `prompts/similar-session.md` per candidate in parallel at the
+   step 3 analyst model, and append report §9.
 
 ## Quick reference
 

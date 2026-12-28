@@ -118,6 +118,15 @@ Before your first edit, read
 
 Approvals can pause an unattended run. If your commands run in a terminal sandbox, a commit may need to run outside it — the sandbox can keep `.git` read-only — and that waits for your human partner's approval unless an allow rule covers it; where their settings review commands or edits, more waits. Before Task 1, tell your human partner in one line what may wait for approval: the git commands you and your reviewers run on every task (`git rev-parse`, `git rev-list`, `git merge-base`, `git diff`, `git log`, `git status`), the plan's test commands, `git add` and `git commit`, and — where edits pause for review — every file edit. Never change their permission settings yourself. This is a notice, not a stop: start Task 1.
 
+Read [references/model-selection.md](references/model-selection.md) with
+`view_file` now and follow it. Inline, your own session model does every
+task, so the profile choice is a launch choice: when your partner asked
+for an economy or quality profile at launch and this session's model
+disagrees, say so in one Setup line with the slug they can relaunch on
+(section 6 of the reference), ledger the ruling, and start Task 1 — a
+running session never switches its own model. The one dispatch this
+skill makes, the final review, takes its `Model` from the same ladder.
+
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
 failure as a controller re-dispatching them, paid for in your own context.

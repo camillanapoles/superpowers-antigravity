@@ -3,7 +3,6 @@ name: bundle-scrubber
 description: Scrubber for superpowers:diagnosing-superpowers exports - rewrites files inside one bundle directory to remove sensitive values and writes nothing outside it. Dispatch only from that skill, with the BUNDLE path and its scrub role file.
 subagent: true
 mainAgent: false
-model: inherit
 tools:
   - view_file
   - list_dir

@@ -67,9 +67,9 @@ Each agent gets:
 
 ```
 invoke_subagent(Subagents: [
-  {TypeName: "self", Role: "Fix abort tests", Prompt: "Fix agent-tool-abort.test.ts failures..."},
-  {TypeName: "self", Role: "Fix batch tests", Prompt: "Fix batch-completion-behavior.test.ts failures..."},
-  {TypeName: "self", Role: "Fix race tests", Prompt: "Fix tool-approval-race-conditions.test.ts failures..."}
+  {TypeName: "self", Role: "Fix abort tests", Prompt: "Fix agent-tool-abort.test.ts failures...", Model: "Gemini Hydrogen (Medium)"},
+  {TypeName: "self", Role: "Fix batch tests", Prompt: "Fix batch-completion-behavior.test.ts failures...", Model: "Gemini Hydrogen (Medium)"},
+  {TypeName: "self", Role: "Fix race tests", Prompt: "Fix tool-approval-race-conditions.test.ts failures...", Model: "Gemini Hydrogen (Medium)"}
 ])
 // All three run concurrently. If your tool takes one subagent per call, make all three calls in the same turn.
 ```
@@ -83,6 +83,8 @@ invoke_subagent(Subagents: [
 | Read-only investigation | `Workspace: "inherit"` | Same checkout as yours |
 
 `Workspace: "share"` is documented as a new working copy that shares the repository's storage; how its changes come back is unverified, so it is not recommended.
+
+**Model per agent:** specify `Model` on every dispatch — an omitted model inherits your session's, often the most capable and most expensive, for work that usually needs a mid-tier model. Read-only investigations and standard fixes take Gemini Hydrogen (Medium) (a simple lookup takes (Low)); an agent writing from a prompt that contains the complete fix takes the cheap tier, and design judgment takes Gemini Helium (High). Choose from the values your tool definition lists, spelled as it spells them; the full ladder, the economy and quality profiles, and the quota guard are in superpowers:subagent-driven-development's Model Selection reference. If your tool has no `Model` argument, every parallel agent runs on your session's model — say so in the report, since parallel dispatch then multiplies the session model's cost by the agent count.
 
 ### 4. Review and Integrate
 

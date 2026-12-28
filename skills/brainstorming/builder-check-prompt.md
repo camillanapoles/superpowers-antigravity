@@ -1,6 +1,6 @@
 # Builder Check Prompt
 
-Dispatch a fresh subagent (`invoke_subagent`, `TypeName: "self"`) with this prompt once the
+Dispatch a fresh subagent (`invoke_subagent`, `TypeName: "self"`, `Workspace: "inherit"`, `Model` Gemini Hydrogen (Medium) where the tool lists it) with this prompt once the
 written design exists. Fill in the domain and the document path.
 
 ```

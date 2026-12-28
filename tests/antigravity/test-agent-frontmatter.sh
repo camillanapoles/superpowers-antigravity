@@ -19,7 +19,7 @@ FAILURES=0
 # The policy. Later tasks extend these arrays in the same form. VARIANTS (the tier
 # variants of the implementer, spec D5 fallback) are v=base pairs; check_5_implementer and check_7a read them.
 POLICY_KEYS=(name description subagent mainAgent model tools)
-NO_MODEL=(implementer spec-reviewer code-reviewer re-reviewer final-reviewer)
+NO_MODEL=(implementer spec-reviewer code-reviewer re-reviewer final-reviewer session-analyst bundle-scrubber)
 WRITE_AGENTS=(implementer bundle-scrubber)  # bundle-scrubber: rewrites files inside BUNDLE (S3.6)
 WRITE_AGENTS+=(implementer-flash implementer-pro)  # tier variants of implementer (S3.4)
 DISPATCH_AGENTS=()
@@ -45,7 +45,7 @@ NEGATIVE_FIXTURES=(
   "model line on a choosable agent|spec-reviewer.md|key|model: inherit|must not set model:"
   "scrubber shell|bundle-scrubber.md|tool|run_command|bundle-scrubber.md: must not list run_command (S3.6)"
   "changed variant byte|implementer-pro.md|byte|x|differs from implementer.md beyond name/description/model/hidden (7a)"
-  "README tier drift|session-analyst.md|set|model: pro|README Bundled agents table"
+  "README tier drift|implementer-flash.md|set|model: pro|README Bundled agents table"
 )
 
 fail() { echo "  [FAIL] $1"; FAILURES=$((FAILURES + 1)); }

@@ -286,8 +286,12 @@ Otherwise, pick a sensible place and say where. Your human partner's
 preferences override both.
 
 **Builder check** (for a project): dispatch a fresh subagent
-(`invoke_subagent`, `TypeName: "self"`, `Workspace: "inherit"`) with the
-prompt in `builder-check-prompt.md` in this directory. When you tell your human
+(`invoke_subagent`, `TypeName: "self"`, `Workspace: "inherit"`, `Model`
+Gemini Hydrogen (Medium) where your tool lists it) with the
+prompt in `builder-check-prompt.md` in this directory. The check is a
+standard-tier read, so name the model instead of inheriting this
+session's; only a design whose risks turn on deep domain judgment
+takes a stronger one. When you tell your human
 partner you're writing it up, say a reviewer will read it first and you
 may come back once with a few questions. Don't hand over the document
 until the check is back. Sort what the builder asks into three piles:

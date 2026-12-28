@@ -176,6 +176,26 @@ check_E18() {
   verdict E18 "model selection is upstream's, with a Model on every dispatch"
 }
 
+check_E19() {
+  local a=skills/subagent-driven-development/references/model-selection.md b=skills/executing-plans/references/model-selection.md s
+  cmp -s "$ROOT/$a" "$ROOT/$b" || problem "model-selection.md copies differ between executors"
+  for s in 'Gemini Hydrogen (Low)' 'Gemini Hydrogen (Medium)' 'Gemini Helium (High)' \
+    'Gemini Neon (High), else Gemini Carbon (High), not `pro`' 'agy models' 'agy usage --json' \
+    'economy' 'Setup: model profile' 'Orchestrator is a'; do must_have "$a" "$s"; done
+  must_have skills/dispatching-parallel-agents/SKILL.md 'Model: "Gemini Hydrogen (Medium)"'
+  must_have skills/dispatching-parallel-agents/SKILL.md '**Model per agent:**'
+  must_have skills/requesting-code-review/SKILL.md '**Model per review:**'
+  must_have skills/requesting-code-review/code-reviewer.md 'Model: "<REQUIRED: per Model Selection>"'
+  must_have skills/diagnosing-superpowers/SKILL.md 'explicit `Model`'
+  must_have skills/diagnosing-superpowers/references/session-discovery.md 'explicit `Model` from the ladder'
+  must_lack skills/diagnosing-superpowers/references/session-discovery.md 'Set no per-dispatch'
+  must_have skills/brainstorming/builder-check-prompt.md 'Model` Gemini Hydrogen (Medium)'
+  for f in agents/session-analyst.md agents/bundle-scrubber.md; do
+    must_lack "$f" 'model:'
+  done
+  verdict E19 'model selection covers every dispatch site with no silent inherit'
+}
+
 CHECKS=$(declare -F | sed 's/^declare -f //' | grep -E '^check_E[0-9]+$' | sort -t E -k2,2n)
 for c in $CHECKS; do "$c"; done
 
